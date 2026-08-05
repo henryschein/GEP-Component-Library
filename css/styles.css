@@ -271,7 +271,8 @@ html, body { margin: 0; padding: 0; background: var(--bg-app); color: var(--ink)
 }
 .sidebar::-webkit-scrollbar { width: 8px; }
 .sidebar::-webkit-scrollbar-thumb { background: #D4DAE0; border-radius: 4px; }
-.sidebar-group { margin: 0; }
+.sidebar-group { margin: 0;   border-bottom: 1px solid #eee;
+    padding-bottom: .5rem;}
 .sidebar-group + .sidebar-group { margin-top: .2rem; }
 .sidebar-group h6 { margin: 0; }
 

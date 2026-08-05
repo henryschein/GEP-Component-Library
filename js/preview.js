@@ -34,6 +34,9 @@ const FONT_FACE_CSS = [
 // doesn't define) plus tiny shims for the Angular-Material markup carried
 // over as-is from source templates. Nothing here duplicates a rule that's
 // already in FOUNDATION_CSS.
+// `:where()` is used for the card-background fallback below so it stays at
+// zero specificity — real hs-bg-* color-library classes on the same element
+// win regardless of source order.
 const PREVIEW_SHIM_CSS = [
   ":root{",
   "  --registration-background-color:#F5F9FC;",
@@ -43,7 +46,7 @@ const PREVIEW_SHIM_CSS = [
   "  --secondary-font-bold:'Azo Sans Bold', Arial, sans-serif;",
   "}",
   "body{font-family:var(--primary-font); color:#1A2027; padding:1.5rem; margin:0;}",
-  ".faq_text-container, .default-card-bg{background:#fff;}",
+  ":where(.faq_text-container, .default-card-bg){background:#fff;}",
   "app-button, app-content-hero, app-ordering-table{display:block;}",
   "button.mat-flat-button, button.mat-stroked-button{border:none; cursor:pointer; font:inherit; -webkit-appearance:none;}",
   "button.mat-stroked-button{background:#fff; border:1px solid #0072BC;}",
@@ -59,7 +62,15 @@ const PREVIEW_SHIM_CSS = [
  * @param {string} code - the component's raw HTML/CSS source
  * @returns {string} a complete <html> document
  */
+// The production hs-icons-master.svg is hosted on henryschein.com, which
+// blocks cross-origin <use> loads from the sandboxed preview iframe (CORS).
+// Point previews at the local copy in /shared instead; the copyable code
+// keeps the real production URL so users implement it correctly.
+const HS_ICONS_URL = "https://www.henryschein.com/us-en/images/gep-icon-library/dist/hs-icons-master.svg";
+const HS_ICONS_LOCAL = "shared/hs-icons-master.svg";
+
 function buildIframeDoc(code) {
+  const previewCode = code.split(HS_ICONS_URL).join(HS_ICONS_LOCAL);
   return (
     "<!DOCTYPE html><html><head><meta charset='utf-8'>" +
     "<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.1/css/bootstrap.min.css'>" +
@@ -67,7 +78,9 @@ function buildIframeDoc(code) {
     "<style>" + FOUNDATION_CSS + "</style>" +
     "<style>" + PREVIEW_SHIM_CSS + "</style>" +
     "</head><body>" +
-    code +
+    "<section class='global-rte-container'><div class='rich-text-editor'>" +
+    previewCode +
+    "</div></section>" +
     "<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js'>\x3c/script>" +
     "<script src='https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.1/umd/popper.min.js'>\x3c/script>" +
     "<script src='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.1/js/bootstrap.min.js'>\x3c/script>" +

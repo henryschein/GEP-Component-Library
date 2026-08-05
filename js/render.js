@@ -110,6 +110,15 @@ function renderComponentList(byCategory) {
           "</div>";
       }
 
+      // Preview-only components have no code to copy, so the whole tab/copy
+      // bar is dropped rather than leaving a dangling "Copy code" button.
+      const tabsBarHtml = showCode
+        ? "  <div class='component-tabs'>" +
+          tabsHtml +
+          "    <button class='copy-btn' data-copy='" + c.id + "'>Copy code</button>" +
+          "  </div>"
+        : "";
+
       html +=
         "<section class='component' id='" + c.id + "' data-title='" + escapeHtml(c.title.toLowerCase()) +
         "' data-desc='" + escapeHtml(c.description.toLowerCase()) + "'>" +
@@ -118,10 +127,7 @@ function renderComponentList(byCategory) {
         "    <p>" + escapeHtml(c.description) + "</p>" +
         noteHtml +
         "  </div>" +
-        "  <div class='component-tabs'>" +
-        tabsHtml +
-        "    <button class='copy-btn' data-copy='" + c.id + "'>Copy code</button>" +
-        "  </div>" +
+        tabsBarHtml +
         "  <div class='component-body'>" +
         panesHtml +
         "  </div>" +

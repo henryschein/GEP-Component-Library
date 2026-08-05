@@ -1,0 +1,9 @@
+{
+  "id": "base-multichannel-css",
+  "category": "Foundation",
+  "title": "Base Multichannel CSS Reference",
+  "description": "Shared base styles for all page components, including global resets and utility classes. Safe to copy into a page, with unused utilities removable as needed. Most components listed in this library depend on these base styles, so they should be included in any page that uses the components",
+  "tall": true,
+  "extraheight": null,
+  "view": "code"
+}

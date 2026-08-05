@@ -1,0 +1,9 @@
+{
+  "id": "product-card-grid-basic",
+  "category": "Cards & Grids",
+  "title": "Product Card Grid — Basic (4-up)",
+  "description": "The core recurring GEP product-category card: image, vendor logo (optional), heading, bottom-pinned arrow CTA. Grid is col-12 col-sm-6 col-lg-3 (4-up on desktop, 2-up tablet, 1-up mobile). Showing 4 of 12 cards from the source file — the col block repeats identically for additional products.",
+  "note": "Optional: add the commented-out alternating-background CSS at the top of the source (targets :nth-child(5n+1) / (5n+2)) if you want a striped background pattern across a longer grid.",
+  "tall": true,
+  "extraheight": null
+}

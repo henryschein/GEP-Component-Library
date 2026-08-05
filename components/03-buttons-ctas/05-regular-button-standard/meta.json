@@ -1,0 +1,9 @@
+{
+  "id": "regular-button-standard",
+  "category": "Buttons & CTAs",
+  "title": "Regular Button — Standard Size",
+  "description": "Inline-width version of the primary button for use inside RTE copy blocks rather than as a full-width mega button.",
+  "note": null,
+  "tall": false,
+  "extraheight": null
+}

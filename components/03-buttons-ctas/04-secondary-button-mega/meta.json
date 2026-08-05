@@ -1,0 +1,9 @@
+{
+  "id": "secondary-button-mega",
+  "category": "Buttons & CTAs",
+  "title": "Secondary Button — Long / Mega (Outline)",
+  "description": "Full-width outlined button, typically paired directly under a primary mega button for a secondary action (e.g. \"Learn More\" linking off-site).",
+  "note": null,
+  "tall": false,
+  "extraheight": null
+}

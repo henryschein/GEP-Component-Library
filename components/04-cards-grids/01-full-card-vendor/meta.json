@@ -1,0 +1,9 @@
+{
+  "id": "full-card-vendor",
+  "category": "Cards & Grids",
+  "title": "Full Vendor / Event Card (Single, with CTA)",
+  "description": "A standalone promo card with vendor logo, banner image, heading, bullet details, and a full-width bottom button. Used for CE events, symposiums, and vendor spotlights.",
+  "note": null,
+  "tall": false,
+  "extraheight": null
+}

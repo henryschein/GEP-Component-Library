@@ -1,0 +1,9 @@
+{
+  "id": "filterable-cards-plp",
+  "category": "Galleries & Interactive",
+  "title": "CSS-Only Filterable Product Grid (Radio + Sibling Selectors)",
+  "description": "A sidebar of category filters (radio buttons styled as pills, hidden and controlled purely via CSS :checked + general-sibling combinators) that show/hide matching .filterable cards in the grid. No JavaScript required — works even inside RTE contexts where custom JS can't run.",
+  "note": "Every card needs a category class (e.g. .anesthetics, .handpieces) matching one of the radio input ids/labels. Add a new filter by adding a radio input + label + matching class on the relevant cards — no JS to touch.",
+  "tall": true,
+  "extraheight": 520
+}

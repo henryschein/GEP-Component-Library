@@ -1,0 +1,9 @@
+{
+  "id": "pdf-cta",
+  "category": "Buttons & CTAs",
+  "title": "PDF / Brochure Link CTA",
+  "description": "Arrow CTA variant with a PDF icon, used for brochure/spec-sheet downloads.",
+  "note": null,
+  "tall": false,
+  "extraheight": null
+}

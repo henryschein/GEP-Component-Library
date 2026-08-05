@@ -1,0 +1,9 @@
+{
+  "id": "color-palette",
+  "category": "Colors",
+  "title": "GEP Color Palette — Text / Background / Border",
+  "description": "Full brand palette. Each base color has an -s1 shade and -t1–t4 tint. Use hs-{color} for text color, hs-bg-{color} for background, hs-border-{color} for a 1px border (tints/shades auto-apply 50% opacity via color-mix with a hex fallback).",
+  "note": "Class pattern: hs-{color}, hs-bg-{color}, hs-border-{color} — append -s1 for the shade or -t1 through -t4 for tints (t1 lightest → t4 darkest tint). CSS variable pattern: --hs-{color}, --hs-{color}-s1, --hs-{color}-t1..t4.",
+  "tall": true,
+  "extraheight": 2500
+}

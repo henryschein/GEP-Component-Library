@@ -1,0 +1,8 @@
+{
+  "name": "gep-component-library",
+  "private": true,
+  "description": "GEP / Sitecore Component Library — static docs site with per-component source files under components/.",
+  "scripts": {
+    "build": "node scripts/build-data.js"
+  }
+}

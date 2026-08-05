@@ -1,0 +1,10 @@
+{
+  "id": "ordering-table-alt",
+  "category": "Utilities",
+  "title": "Ordering Table — Alternating Row Background",
+  "description": "CSS-only striping for repeated app-ordering-table Angular components (every other table gets a tinted background), plus shared carousel/modal polish rules.",
+  "note": null,
+  "tall": false,
+  "extraheight": null,
+  "view": "code"
+}

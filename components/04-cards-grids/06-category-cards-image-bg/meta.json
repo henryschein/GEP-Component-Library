@@ -1,0 +1,9 @@
+{
+  "id": "category-cards-image-bg",
+  "category": "Cards & Grids",
+  "title": "Featured Category Cards (Image Banner + Tinted BG)",
+  "description": "4-up category tiles: a colored background block behind a transparent PNG banner, a heading, and an arrow CTA below. Each tile's background color is set inline to match its banner artwork.",
+  "note": null,
+  "tall": true,
+  "extraheight": null
+}

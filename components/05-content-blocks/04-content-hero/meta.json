@@ -1,0 +1,9 @@
+{
+  "id": "content-hero",
+  "category": "Content Blocks",
+  "title": "Content Hero — Heading + Copy + Logo",
+  "description": "Split hero layout: heading and description on the left, a knockout (KO) vendor logo on the right. Intended to sit inside a colored/branded hero background section (background color/image applied by the parent Sitecore hero component, not shown here).",
+  "note": "This fragment assumes a dark background from its parent hero section — the heading and description are set to white/light text.",
+  "tall": false,
+  "extraheight": null
+}

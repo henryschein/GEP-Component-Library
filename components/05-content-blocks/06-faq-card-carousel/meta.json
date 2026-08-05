@@ -1,0 +1,9 @@
+{
+  "id": "faq-card-carousel",
+  "category": "Content Blocks",
+  "title": "FAQ / Flyer Card Carousel (Grid-Carousel Cards)",
+  "description": "Simple stacked cards — heading, arrow CTA, full-width linked banner image — intended to sit inside a Sitecore grid-carousel/FAQ component so they scroll horizontally. Showing all 6 cards from the source file.",
+  "note": null,
+  "tall": true,
+  "extraheight": null
+}

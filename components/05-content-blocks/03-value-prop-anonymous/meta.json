@@ -1,0 +1,9 @@
+{
+  "id": "value-prop-anonymous",
+  "category": "Content Blocks",
+  "title": "Value Prop Row — Self-Contained (No External Color Classes)",
+  "description": "Same layout as the standard value prop, but with its own scoped <style> block so it renders correctly even on a page that hasn't loaded the GEP color library — useful for one-off emails or externally hosted pages.",
+  "note": null,
+  "tall": true,
+  "extraheight": null
+}

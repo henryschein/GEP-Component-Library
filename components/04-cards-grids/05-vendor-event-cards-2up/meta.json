@@ -1,0 +1,9 @@
+{
+  "id": "vendor-event-cards-2up",
+  "category": "Cards & Grids",
+  "title": "Vendor / Event Cards — 2-Up Grid",
+  "description": "Four full vendor/event promo cards (see the single-card pattern above) laid out 2-up on tablet+ and 1-up on mobile via row-cols-1 row-cols-sm-2 row-cols-lg-2 row-cols-xl-2. Used for CE webinar and conference landing sections.",
+  "note": null,
+  "tall": true,
+  "extraheight": null
+}

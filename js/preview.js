@@ -38,7 +38,7 @@ const PREVIEW_SHIM_CSS = [
   ":root{",
   "  --registration-background-color:#F5F9FC;",
   "  --filter-background-color:#F7F7F6;",
-  "  --text-color:#0072BC;",
+  "  --text-color:#212529;",
   "  --primary-font:'Azo Sans Regular', Arial, sans-serif;",
   "  --secondary-font-bold:'Azo Sans Bold', Arial, sans-serif;",
   "}",

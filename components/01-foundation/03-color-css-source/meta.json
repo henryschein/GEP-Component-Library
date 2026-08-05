@@ -1,0 +1,13 @@
+{
+  "id": "color-css-source",
+  "category": "Foundation",
+  "title": "hs-color-library.css (Full Source)",
+  "description": "Full source of the color/icon/border utility stylesheet — useful when you need to check exact variable names or hex fallback values.",
+  "note": null,
+  "tall": true,
+  "extraheight": null,
+  "embedFile": "shared/color-library.css",
+  "embedWrap": "raw",
+  "lang": "css",
+  "view": "code"
+}

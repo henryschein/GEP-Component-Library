@@ -1,0 +1,9 @@
+{
+  "id": "value-prop-bigger",
+  "category": "Content Blocks",
+  "title": "Value Prop Row — Bigger / Centered (Takeover Variant)",
+  "description": "Larger, stacked variant of the value prop row (icon above heading, both centered) using the takeover-text-primary/secondary classes for bigger type on hero/takeover pages.",
+  "note": null,
+  "tall": true,
+  "extraheight": null
+}

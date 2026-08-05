@@ -1,0 +1,677 @@
+<div class="rte-wrap mt-3">
+  <style>
+/* Hide all widgets initially */
+.filterable {
+    display: none;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity .05s ease, transform .05s ease;
+	padding-bottom: 3rem;
+}
+
+/* Show ALL widgets when "show-all" is checked */
+#f-show-all:checked ~ .layout-container .flex-cont .filterable {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Show widgets matching the checked filter */
+#f-anesthetics:checked ~ .layout-container .flex-cont .anesthetics,
+#f-burs-diamonds:checked ~ .layout-container .flex-cont .burs-diamonds,
+#f-crown-bridge:checked ~ .layout-container .flex-cont .crown-bridge,
+#f-edge-endo:checked ~ .layout-container .flex-cont .edge-endo,
+#f-handpieces:checked ~ .layout-container .flex-cont .handpieces,
+#f-instruments:checked ~ .layout-container .flex-cont .instruments,
+#f-preventives:checked ~ .layout-container .flex-cont .preventives,
+#f-restoratives:checked ~ .layout-container .flex-cont .restoratives,
+#f-small-equipment:checked ~ .layout-container .flex-cont .small-equipment {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Layout: sidebar + content */
+.layout-container {
+    display: flex;
+
+   
+}
+	
+	.flex-cont {background: #fff; margin: 0 !important}
+
+	.filterable {	border-bottom: 1px solid #e6e6e6;
+    border-right: 1px solid #e6e6e6;}
+
+.filter-sidebar {
+ 
+    height: -moz-fit-content;
+    height: fit-content;
+    background: var(--filter-background-color);
+    min-width: 275px;
+	padding: 1rem;
+	border-bottom: 1px solid #e6e6e6;
+	border-top: 1px solid #e6e6e6;
+}
+	
+
+/* Hide real radio buttons */
+.rte-wrap-inner input[type="radio"] {
+    display: none;
+}
+
+/* Style labels to look like radio buttons */
+.filter-sidebar label {
+    display: block;
+    margin-bottom: 10px;
+    cursor: default;
+    position: relative;
+    padding-left: 26px;
+    user-select: none;
+    font-family: "Azo Sans Regular", sans-serif;
+    font-size: 16px;
+    line-height: 26px;
+    color: rgb(0, 0, 0);
+}
+
+/* Create fake radio button circle - 16x16px */
+.filter-sidebar label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgb(118, 118, 118);
+    border-radius: 50%;
+    background: rgb(255, 255, 255);
+    box-sizing: border-box;
+    transition: all 0.05s ease;
+}
+
+/* Create fake radio button dot (hidden by default) */
+.filter-sidebar label::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%) scale(0);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgb(54, 54, 54);
+    transition: transform 0.05s ease;
+}
+
+/* Show dot when radio is checked */
+#f-show-all:checked ~ .layout-container .filter-sidebar label[for="f-show-all"]::after,
+#f-anesthetics:checked ~ .layout-container .filter-sidebar label[for="f-anesthetics"]::after,
+#f-burs-diamonds:checked ~ .layout-container .filter-sidebar label[for="f-burs-diamonds"]::after,
+#f-crown-bridge:checked ~ .layout-container .filter-sidebar label[for="f-crown-bridge"]::after,
+#f-edge-endo:checked ~ .layout-container .filter-sidebar label[for="f-edge-endo"]::after,
+#f-handpieces:checked ~ .layout-container .filter-sidebar label[for="f-handpieces"]::after,
+#f-instruments:checked ~ .layout-container .filter-sidebar label[for="f-instruments"]::after,
+#f-preventives:checked ~ .layout-container .filter-sidebar label[for="f-preventives"]::after,
+#f-restoratives:checked ~ .layout-container .filter-sidebar label[for="f-restoratives"]::after,
+#f-small-equipment:checked ~ .layout-container .filter-sidebar label[for="f-small-equipment"]::after {
+    transform: translateY(-50%) scale(1);
+}
+
+/* Change border color when checked */
+#f-show-all:checked ~ .layout-container .filter-sidebar label[for="f-show-all"]::before,
+#f-anesthetics:checked ~ .layout-container .filter-sidebar label[for="f-anesthetics"]::before,
+#f-burs-diamonds:checked ~ .layout-container .filter-sidebar label[for="f-burs-diamonds"]::before,
+#f-crown-bridge:checked ~ .layout-container .filter-sidebar label[for="f-crown-bridge"]::before,
+#f-edge-endo:checked ~ .layout-container .filter-sidebar label[for="f-edge-endo"]::before,
+#f-handpieces:checked ~ .layout-container .filter-sidebar label[for="f-handpieces"]::before,
+#f-instruments:checked ~ .layout-container .filter-sidebar label[for="f-instruments"]::before,
+#f-preventives:checked ~ .layout-container .filter-sidebar label[for="f-preventives"]::before,
+#f-restoratives:checked ~ .layout-container .filter-sidebar label[for="f-restoratives"]::before,
+#f-small-equipment:checked ~ .layout-container .filter-sidebar label[for="f-small-equipment"]::before {
+    border-color: rgb(54, 54, 54);
+}
+
+/* Hover effect */
+.filter-sidebar label:hover {
+    cursor: pointer;
+}
+
+.filter-sidebar label:hover::before {
+    border-color: rgb(54, 54, 54);
+}
+
+.content-area {
+    flex: 1;
+	border-left: 1px solid #e6e6e6;
+	border-top: 1px solid #e6e6e6;
+}
+	
+	@media screen and (max-width: 767px){
+		.layout-container {flex-direction: column}
+		.filter-sidebar-inner {margin: 0 auto}
+		
+	}
+	
+
+.product-responsive-2 {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr); /* default for mobile */
+}
+
+
+@media screen and (min-width: 600px) {
+    .product-responsive-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media screen and (min-width: 992px) {
+    .product-responsive-2 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+
+@media screen and (min-width: 1600px) {
+    .product-responsive-2 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+
+@media screen and (min-width: 1920px) {
+    .product-responsive-2 {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}	
+	
+
+
+</style>
+  <div class="rte-wrap-inner">
+
+    <!-- Radio inputs FIRST, as siblings to layout-container -->
+    <input type="radio" name="category" id="f-show-all" value="show-all" checked="">
+    <input type="radio" name="category" id="f-anesthetics" value="anesthetics">
+    <input type="radio" name="category" id="f-burs-diamonds" value="burs-diamonds">
+    <input type="radio" name="category" id="f-crown-bridge" value="crown-bridge">
+    <input type="radio" name="category" id="f-edge-endo" value="edge-endo">
+    <input type="radio" name="category" id="f-handpieces" value="handpieces">
+    <input type="radio" name="category" id="f-instruments" value="instruments">
+    <input type="radio" name="category" id="f-preventives" value="preventives">
+    <input type="radio" name="category" id="f-restoratives" value="restoratives">
+    <input type="radio" name="category" id="f-small-equipment" value="small-equipment">
+    <div class="layout-container">
+      <!-- Left sidebar with labels -->
+      <div class="filter-sidebar">
+        <div class="filter-sidebar-inner">
+          <div class="mb-3"><span class="label4-bold" style="color: var(--primary-color-text);">Categories (9)</span></div>
+          <label for="f-show-all">Show All</label>
+          <label for="f-anesthetics">Anesthetics</label>
+          <label for="f-burs-diamonds">Burs &amp; Diamonds</label>
+          <label for="f-crown-bridge">Crown &amp; Bridge</label>
+          <label for="f-edge-endo">EdgeEndo</label>
+          <label for="f-handpieces">Handpieces</label>
+          <label for="f-instruments">Instruments</label>
+          <label for="f-preventives">Preventives</label>
+          <label for="f-restoratives">Restoratives</label>
+          <label for="f-small-equipment">Small Equipment</label>
+        </div>
+      </div>
+
+      <!-- Right content area -->
+      <div class="content-area grid-view plp-content">
+        <div class="flex-cont no-pad product-responsive-2" style="padding-top: 0px !important;/* margin: -.6em; */">
+          <div class="filterable anesthetics">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%222286623%22?type=products&amp;exactsearch=false"> <img style=" mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/2286623_US_Front_01_600x600.jpg" alt="Anesthetics - Septodont"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"><img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_septodont-logo.svg" alt="Septodont" style="height: 24px; margin: -4px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">1+1</div>
+                  <p>Buy 1 Bufferpro, Get&nbsp;1<br>
+                    <span style="font-size: 75%">(Shipped with Order)</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%222286623%22?type=products&amp;exactsearch=false" class=""> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"> <span class=""> <img alt="arrow" class="w-100 h-100" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg" width="20" height="20"> </span> </div>
+                </a> </div>
+            </div>
+          </div>
+          <div class="filterable burs-diamonds">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"><a href="https://www.henryschein.com/en-us/search/%221496602%22?type=products&amp;exactsearch=false"><img style=" mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/1496602_US_Product_01_600x600.jpg" alt="Burs &amp; Diamonds - Premier"></a></div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"><img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_premier-logo.svg" alt="Premier" style="height: 18px; margin: -1px 0px; padding: 0px 0px"></div>
+                <div>
+                  <div class="offer-pill">5+2</div>
+                  <p> Buy 5 Diamond Burs, Get&nbsp;2<sup style="top: -.5em;font-size: .6em; line-height:normal">9</sup></p>
+                </div>
+                <div>
+                  <div class="offer-pill">10+5</div>
+                  <p> Buy 10 Diamond Burs, Get&nbsp;5<sup style="top: -.5em;font-size: .6em; line-height:normal">9</sup></p>
+                </div>
+                <div>
+                  <div class="offer-pill">20+10</div>
+                  <p> Buy 20 Diamond Burs, Get&nbsp;10<sup style="top: -.5em;font-size: .6em; line-height:normal">9</sup></p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"><a href="https://www.henryschein.com/en-us/search/%221496602%22?type=products&amp;exactsearch=false" class=""><span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"><span class=""><img alt="arrow" class="w-100 h-100" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg" width="20" height="20"></span></div>
+                </a></div>
+            </div>
+          </div>
+          <div class="filterable crown-bridge">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"><a href="https://www.henryschein.com/en-us/search/%225704295%22%225704247%22%225704248%22%225704251%22%225704252%22%225704255%22%225704256%22%225704258%22%225704262%22%225704263%22%225704266%22%225704269%22%225704270%22%225704271%22%225704272%22%225704279%22%225704280%22%225704281%22%225704282%22%225704283%22%225704284%22%225704287%22%225704288%22%225704289%22%225704290%22%225704249%22%225704250%22%225704253%22%225704254%22%225704257%22%225704259%22%225704260%22%225704261%22%225704264%22%225704265%22%225704267%22%225704268%22%225704273%22%225704274%22%225704275%22%225704276%22%225704277%22%225704278%22%225704285%22%225704286%22%225704291%22%225704292%22%225704293%22%225704294%22?type=products&amp;exactsearch=false"><img style=" mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/5704295_US_Product_01_600x600.jpg" alt="Crown &amp; Bridge - Henry Schein"></a></div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"><img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_henry-schein-logo.svg" alt="Henry Schein" style="height: 16px; margin: 0px 0px; padding: 2px 0px"></div>
+                <div>
+                  <p>Shop Henry Schein Crown &amp; Bridge</p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"><a href="https://www.henryschein.com/en-us/search/%225704295%22%225704247%22%225704248%22%225704251%22%225704252%22%225704255%22%225704256%22%225704258%22%225704262%22%225704263%22%225704266%22%225704269%22%225704270%22%225704271%22%225704272%22%225704279%22%225704280%22%225704281%22%225704282%22%225704283%22%225704284%22%225704287%22%225704288%22%225704289%22%225704290%22%225704249%22%225704250%22%225704253%22%225704254%22%225704257%22%225704259%22%225704260%22%225704261%22%225704264%22%225704265%22%225704267%22%225704268%22%225704273%22%225704274%22%225704275%22%225704276%22%225704277%22%225704278%22%225704285%22%225704286%22%225704291%22%225704292%22%225704293%22%225704294%22?type=products&amp;exactsearch=false" class=""><span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"><span class=""><img alt="arrow" class="w-100 h-100" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg" width="20" height="20"></span></div>
+                </a></div>
+            </div>
+          </div>
+          <div class="filterable edge-endo">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%224681677%22%224681675%22%224681674%22%224681660%22%224681661%22%224681662%22%224681663%22%224681664%22%224681665%22%224681666%22%224681667%22%224681668%22%224681669%22%224681670%22%224681671%22%224681672%22%224681673%22?type=products&amp;exactsearch=false"> <img style=" mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/4681663_US_Product_01_600x600.jpg" alt="EdgeEndo - Edge Endo"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_edgeendo-logo.svg" alt="Edge Endo" style="height: 24px; margin: -4px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <p>Shop Edge Endo</p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%224681677%22%224681675%22%224681674%22%224681660%22%224681661%22%224681662%22%224681663%22%224681664%22%224681665%22%224681666%22%224681667%22%224681668%22%224681669%22%224681670%22%224681671%22%224681672%22%224681673%22?type=products&amp;exactsearch=false" class=""> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"> <span> <img alt="arrow" class="w-100 h-100" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg" width="20" height="20"> </span> </div>
+                </a> </div>
+            </div>
+          </div>
+          <div class="filterable handpieces">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%225704342%22%225704343%22?type=products&amp;exactsearch=false"> <img style=" mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/5704343_US_Group_01_600x600.jpg" alt="Handpieces - ACCLEAN"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_acclean-logo.svg" alt="ACCLEAN" style="height: 16px; margin: 0px 0px; padding: 1px 0px"> </div>
+                <div>
+                  <div class="offer-pill">2+1</div>
+                  <p>Buy 2 Acclean Cordless Hygiene Handpiece, Get&nbsp;1<br>
+                    <span style="font-size: 75%">(Shipped with Order)</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%225704342%22%225704343%22?type=products&amp;exactsearch=false" class=""> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"> <span> <img alt="arrow" class="w-100 h-100" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg" width="20" height="20"> </span> </div>
+                </a> </div>
+            </div>
+          </div>
+          <div class="filterable handpieces">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%221489055%22?type=products&amp;exactsearch=false"> <img style=" mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/1489055_US_Front_01_600x600.jpg" alt="Handpieces - NSK"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_nsk-logo.svg" alt="NSK America Corp" style="height: 16px; margin: 0px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">2+1</div>
+                  <p>Buy 2 NSK High Speed Handpiece, Get&nbsp;1<sup style="top: -.5em;font-size: .6em; line-height:normal">8</sup></p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%221489055%22?type=products&amp;exactsearch=false" class=""> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"> <span> <img alt="arrow" class="w-100 h-100" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg" width="20" height="20"> </span> </div>
+                </a> </div>
+            </div>
+          </div>
+          <div class="filterable instruments">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%225862330%22%225862331%22%225862332%22%225862333%22%225862334%22%225862335%22%225862336%22%225862337%22%225862338%22%225862339%22%225862341%22%225862342%22?type=products&amp;exactsearch=false"> <img style=" mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/5862330_US_Product_01_600x600.jpg" alt="Instruments - Nordent"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_nordent-logo.svg" alt="Nordent" style="height: 16px; margin: 0px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">3+1</div>
+                  <p>Buy 3 Extracting Forceps, Get&nbsp;1<br>
+                    <span style="font-size: 75%">(Shipped with Order)</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%225862330%22%225862331%22%225862332%22%225862333%22%225862334%22%225862335%22%225862336%22%225862337%22%225862338%22%225862339%22%225862341%22%225862342%22?type=products&amp;exactsearch=false" class=""> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"> <span> <img alt="arrow" class="w-100 h-100" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg" width="20" height="20"> </span> </div>
+                </a> </div>
+            </div>
+          </div>
+          <div class="filterable instruments">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%221490796%22%221490758%22%221490757%22%221490797%22?type=products&amp;exactsearch=false"> <img style=" mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/1490757_US_Product_02_600x600.jpg" alt="Instruments - Armor Dental"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_armor-dental-logo.svg" alt="Armor Dental" style="height: 16px; margin: 0px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">20% Off</div>
+                  <p>Save 20% on Armor Dental MirroSoft Mirrors</p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%221490796%22%221490758%22%221490757%22%221490797%22?type=products&amp;exactsearch=false" class=""> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"> <span> <img alt="arrow" class="w-100 h-100" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg" width="20" height="20"> </span> </div>
+                </a> </div>
+            </div>
+          </div>
+          <!--<div class="filterable instruments">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%227310777%22?type=products&amp;exactsearch=false"> <img style=" mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/7310777_US_Front_01_600x600.jpg" alt="Instruments - PDT Inc"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_pdt-logo.svg" alt="PDT Inc" style="height: 16px; margin: 0px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">3+1</div>
+                  <p>Buy 3 PDT Montana Jack Scaler, Get&nbsp;1<sup style="top: -.5em;font-size: .6em; line-height:normal">9</sup></p>
+                </div>
+              </div>
+            </div>  <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%227310777%22?type=products&amp;exactsearch=false" class=""> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                <div class="img-container"> <span> <img alt="arrow" class="w-100 h-100" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg" width="20" height="20"> </span> </div>
+                </a> </div>
+            </div>
+          </div>-->
+
+          <!-- Butler -->
+          <div class="filterable preventives">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%227120333%22%227211370%22%227120337%22%227120340%22%227120341%22?type=products&amp;exactsearch=false"> <img style=" mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/7120333_US_Front_01_600x600.jpg" alt="Preventive - Butler"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_gum-logo.svg" alt="Butler" style="height: 16px; margin: 0px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">3+1</div>
+                  <p>Buy 3 Boxes of GUM® Floss Picks, Get&nbsp;1<sup style="top: -.5em;font-size: .6em; line-height:normal">4</sup><br>
+                    <span style="font-size: 75%">(Supplier Code SCH1225)</span>
+                  </p>
+                </div>
+                <div>
+                  <div class="offer-pill">12+2</div>
+                  <p>Buy Any 12 GUM Technique Enamel Clean Toothbrushes, Get&nbsp;2<sup style="top: -.5em;font-size: .6em; line-height:normal">4</sup><br>
+                    <span style="font-size: 75%">(Supplier Code SCH1225)</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%227120333%22%227211370%22%227120337%22%227120340%22%227120341%22?type=products&amp;exactsearch=false" class=""> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"> <span><img alt="arrow" class="w-100 h-100" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg" width="20" height="20"></span> </div>
+                </a> </div>
+            </div>
+          </div>
+
+          <!-- Colgate -->
+          <div class="filterable preventives">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%225430311%22%225430310%22%225430323%22?type=products&amp;exactsearch=false"> <img style=" mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/5430311_US_Front_01_600x600.jpg" alt="Preventive - Colgate"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_colgate-text-logo.svg" alt="Colgate" style="height: 16px; margin: 0px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">20% Off</div>
+                  <p>Save 20% off Mouthwash</p>
+                </div>
+              </div>
+            </div>
+
+
+
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%225430306%22%225430308%22%225430309%22%225430313%22%225430320%22%225430319%22%225430318%22%225430317%22?type=products&amp;exactsearch=false" class=""> <span class="cta-2 cta-text mc-arrow-cta">Shop More Colgate</span>
+                  <div class="img-container"> <span><img alt="arrow" class="w-100 h-100" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg" width="20" height="20"></span> </div>
+                </a> </div>
+
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%225430311%22%225430310%22%225430323%22?type=products&amp;exactsearch=false" class=""> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"> <span><img alt="arrow" class="w-100 h-100" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg" width="20" height="20"></span> </div>
+                </a> </div>
+            </div>
+          </div>
+
+          <!-- Ivoclar -->
+          <div class="filterable preventives">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%229452635%22%229452642%22%229452641%22%229452639%22%229452638%22%229452637%22%229452636%22%229452624%22%229452634%22%229452633%22%229452632%22%229452630%22%229452629%22%229452628%22%229452627%22%229452626%22%229452625%22?type=products&amp;exactsearch=false"> <img style=" mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/9452635_US_Front_01_600x600.jpg" alt="Preventive - Ivoclar"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_ivoclar-logo.svg" alt="Ivoclar" style="height: 16px; margin: 0px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">3+1</div>
+                  <p>Buy 3 VivaDent Polishing Paste, Get&nbsp;1<sup style="top: -.5em;font-size: .6em; line-height:normal">5</sup><br>
+                    <span style="font-size: 75%">(Supplier Code 962)</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%229452635%22%229452642%22%229452641%22%229452639%22%229452638%22%229452637%22%229452636%22%229452624%22%229452634%22%229452633%22%229452632%22%229452630%22%229452629%22%229452628%22%229452627%22%229452626%22%229452625%22?type=products&amp;exactsearch=false" class=""> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"> <span><img alt="arrow" class="w-100 h-100" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg" width="20" height="20"></span> </div>
+                </a> </div>
+            </div>
+          </div>
+          <!-- Procter & Gamble -->
+          <div class="filterable preventives">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%223250505%22%223250501%22%223250504%22%223250507%22%223250506%22%223250513%22%223250510%22%223250511%22%223250514%22%223250517%22%223250518%22%223250520%22%223250519%22%223250503%22%223250502%22%223250509%22%223250512%22%223250515%22%223250524%22%223250521%22%223250523%22?type=products&amp;exactsearch=false"> <img style="mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/3250505_US_Front_01_600x600.jpg" alt="Preventive - Crest &amp; Oral-B"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_pg-logo.svg" alt="Procter and Gamble" style="height: 16px; margin: 0px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">3+1</div>
+                  <p>Buy 3 Cases, Get&nbsp;1 on Crest and Oral-B<br>
+                    <span style="font-size: 75%">(Shipped with Order)</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%223250505%22%223250501%22%223250504%22%223250507%22%223250506%22%223250513%22%223250510%22%223250511%22%223250514%22%223250517%22%223250518%22%223250520%22%223250519%22?type=products&amp;exactsearch=false"> <span class="cta-2 cta-text mc-arrow-cta">Shop Crest</span>
+                  <div class="img-container"><img alt="arrow" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg"></div>
+                </a> </div>
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%223250503%22%223250502%22%223250509%22%223250512%22%223250515%22%223250524%22%223250521%22%223250523%22?type=products&amp;exactsearch=false"> <span class="cta-2 cta-text mc-arrow-cta">Shop Oral-B</span>
+                  <div class="img-container"><img alt="arrow" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg"></div>
+                </a> </div>
+            </div>
+          </div>
+          <!-- Solventum -->
+          <div class="filterable preventives">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%227772572%22?type=products&amp;exactsearch=false"> <img style="mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/7772572_US_Front_03_600x600.jpg" alt="Preventive - Solventum"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_solventum-logo.svg" alt="Solventum" style="height: 20px; margin: -2px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">4+1</div>
+                  <p>Buy 4 Clinpro™ Clear Fluoride Treatment, Get&nbsp;1</p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%227772572%22?type=products&amp;exactsearch=false"> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"><img alt="arrow" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg"></div>
+                </a> </div>
+            </div>
+          </div>
+          <!-- VOCO -->
+          <div class="filterable preventives">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%229992942%22%229992948%22%229992947%22%229992946%22%229992945%22%229992944%22%229992943%22%229992934%22%229992941%22%229992940%22%229992938%22%229992937%22%229992936%22%229992935%22%229992932%22?type=products&amp;exactsearch=false"> <img style="mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/9992942_US_Front_01_600x600.jpg" alt="Preventive - VOCO"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_voco-logo.svg" alt="VOCO" style="height: 16px; margin: 0px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">3+1</div>
+                  <p>Buy 3 Refills of GrandioSO 4U Get&nbsp;1 GrandioSO 4U Refill of A2</p>
+                  <div class="offer-pill">1+1</div>
+                  <p>Buy 1 Intro Caps Kit of GrandioSO 4U, Get&nbsp;1 Futurabond U 50pk</p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%229992942%22%229992948%22%229992947%22%229992946%22%229992945%22%229992944%22%229992943%22%229992934%22%229992941%22%229992940%22%229992938%22%229992937%22%229992936%22%229992935%22%229992932%22?type=products&amp;exactsearch=false"> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"><img alt="arrow" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg"></div>
+                </a> </div>
+            </div>
+          </div>
+          <!-- Young -->
+          <div class="filterable preventives">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%227070168%22%227070164%22%227070162%22%227070160%22?type=products&amp;exactsearch=false"> <img style="mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/7070168_US_Front_01_600x600.jpg" alt="Preventive - Young"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_young-logo.svg" alt="Young" style="height: 16px; margin: 0px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">2+1</div>
+                  <p>Buy 2 100ct Boxes of Young Core Select Prophy Angles, Get&nbsp;1<br>
+                    <span style="font-size: 75%">(Supplier Code Q425N)</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto" style="color: rgb(54, 54, 54);"> <a href="https://www.henryschein.com/en-us/search/%227070168%22%227070164%22%227070162%22%227070160%22?type=products&amp;exactsearch=false"> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"><img alt="arrow" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg"></div>
+                </a> </div>
+            </div>
+          </div>
+          <!-- Clinician's Choice -->
+          <div class="filterable restoratives">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%227910726%22%227910719%22%227910725%22%227910724%22%227910723%22%227910722%22%227910721%22%227910720%22%227910630%22%227910631%22%227910632%22%227910633%22%227910660%22%227910662%22%227910727%22%227910728%22%227910729%22%227910736%22%227910730%22%227910735%22%227910734%22%227910733%22%227910732%22%227910731%22%221493430%22%227910737%22?type=products&amp;exactsearch=false"> <img style="mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/7910631_US_front_01_600x600.jpg" alt="Restoratives - Clinician's Choice"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_clinicians-choice-logo.svg" alt="Clinician's Choice" style="height: 24px; margin: -2px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">4+1</div>
+                  <p>Buy 4 Evanesce Silk, Get&nbsp;1<br>
+                    <span style="font-size: 75%">(Shipped with Order)</span>
+                  </p>
+                </div>
+                <div>
+                  <div class="offer-pill">2+1</div>
+                  <p>Buy 2 Evanesce Bulk Cure, Get&nbsp;1<br>
+                    <span style="font-size: 75%">(Shipped with Order)</span>
+                  </p>
+                </div>
+                <div>
+                  <div class="offer-pill">2+1</div>
+                  <p>Buy 2 Evanesce Injectable, Get&nbsp;1<br>
+                    <span style="font-size: 75%">(Shipped with Order)</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto"> <a href="https://www.henryschein.com/en-us/search/%227910726%22%227910719%22%227910725%22%227910724%22%227910723%22%227910722%22%227910721%22%227910720%22%227910630%22%227910631%22%227910632%22%227910633%22%227910660%22%227910662%22%227910727%22%227910728%22%227910729%22%227910736%22%227910730%22%227910735%22%227910734%22%227910733%22%227910732%22%227910731%22%221493430%22%227910737%22?type=products&amp;exactsearch=false"> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"><img alt="arrow" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg"></div>
+                </a> </div>
+            </div>
+          </div>
+          <!-- Kerr -->
+          <div class="filterable restoratives">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%222286657%22%222286656%22%222286655%22?type=products&amp;exactsearch=false"> <img style="mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/2286657_US_Front_01_600x600.jpg" alt="Restoratives - Kerr"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_kerr-logo.svg" alt="Kerr" style="height: 16px; margin: 0px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">2+1</div>
+                  <p>Buy 2 OptiBond 360, Get&nbsp;1<sup style="top:-.5em;font-size:.6em;line-height:normal">2</sup><br>
+                    <span style="font-size: 75%">(Supplier Code HSOBU11)</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto"> <a href="https://www.henryschein.com/en-us/search/%222286657%22%222286656%22%222286655%22?type=products&amp;exactsearch=false"> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"><img alt="arrow" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg"></div>
+                </a> </div>
+            </div>
+          </div>
+          <!-- Kulzer -->
+          <div class="filterable restoratives">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%226520156%22%226520155%22%226520154%22%226520153%22?type=products&amp;exactsearch=false"> <img style="mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/6520155_US_Front_03_600x600.jpg" alt="Restoratives - Kulzer"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_kulzer-logo.svg" alt="Kulzer" style="height: 18px; margin: -1px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">5+2</div>
+                  <p>Buy 5 Refills of any Venus Composite Refills, Get&nbsp;2<sup style="top:-.5em;font-size:.6em;line-height:normal">3</sup></p>
+                  <div class="offer-pill">1+1</div>
+                  <p>Buy 1 Venus Bulk Flow One, Get&nbsp;1<sup style="top:-.5em;font-size:.6em;line-height:normal">3</sup></p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto"> <a href="https://www.henryschein.com/en-us/search/%226520156%22%226520155%22%226520154%22%226520153%22?type=products&amp;exactsearch=false"> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"><img alt="arrow" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg"></div>
+                </a> </div>
+            </div>
+          </div>
+          <!-- Solventum -->
+          <div class="filterable restoratives">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%227772273%22%227772576%22%227772574%22?type=products&amp;exactsearch=false"> <img style="mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/7772578_US_Front_01_600x600.jpg" alt="Restoratives - Solventum"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_solventum-logo.svg" alt="Solventum" style="height: 20px; margin: -2px 0px; padding: 0px 0px"> </div>
+                <div>
+                  <div class="offer-pill">3+1</div>
+                  <p>Buy 3 Filtek™ Easy Match Flowable Restorative, Get&nbsp;1<sup style="top:-.5em;font-size:.6em;line-height:normal">1</sup></p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto"> <a href="https://www.henryschein.com/en-us/search/%227772273%22%227772576%22%227772574%22?type=products&amp;exactsearch=false"> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"><img alt="arrow" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg"></div>
+                </a> </div>
+            </div>
+          </div>
+          <!-- Henry Schein -->
+          <div class="filterable small-equipment">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%225704851%22?type=products&amp;exactsearch=false"> <img style="mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/5704851_US_Product_07_600x600.jpg" alt="Small Equipment - Henry Schein"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_henry-schein-logo.svg" alt="Henry Schein" style="height: 16px; margin: 0px 0px; padding: 2px 0px"> </div>
+                <div>
+                  <div class="offer-pill">20% Off</div>
+                  <p>Save an Additional 20% on Maxima Ultrasonic Cleaner</p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto"> <a href="https://www.henryschein.com/en-us/search/%225704851%22?type=products&amp;exactsearch=false"> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"><img alt="arrow" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg"></div>
+                </a> </div>
+            </div>
+          </div>
+          <!-- Coltene -->
+          <div class="filterable small-equipment">
+            <div class="inline-img GB_img_sec p-2 d-flex justify-content-center" style="object-fit: contain; overflow: hidden"> <a href="https://www.henryschein.com/en-us/search/%221476020%22?type=products&amp;exactsearch=false"> <img style="mix-blend-mode:darken; width:100%; height:100%; max-width: 140px" src="https://www.henryschein.com/Products/1476020_US_Front_01_600x600.jpg" alt="Small Equipment - Coltene"> </a> </div>
+            <div class="faq_text-container">
+              <div class="widget-content px-3 pb-4">
+                <div class="vendor-logo mb-3"> <img src="https://assets.henryschein.com/HS_US_EN_Supplier-Logo_coltene-logo.svg" alt="Coltene" style="height: 16px; margin: 0px 0px; padding: 1px 0px"> </div>
+                <div>
+                  <div class="offer-pill">1+3</div>
+                  <p>Buy 1 Biosonic Scaler, Get&nbsp;3<sup style="top:-.5em;font-size:.6em;line-height:normal">10</sup></p>
+                </div>
+              </div>
+            </div>
+            <div class="inline-cta d-flex justify-content-start position-absolute flex-column gap-16" style="bottom: 1rem; left: 1rem">
+              <div class="cta-2 cta-section cursor-pointer d-inline-flex w-auto"> <a href="https://www.henryschein.com/en-us/search/%221476020%22?type=products&amp;exactsearch=false"> <span class="cta-2 cta-text mc-arrow-cta">Shop Now</span>
+                  <div class="img-container"><img alt="arrow" src="https://cd.henryschein.com/-/media/feature/henryschein/ctaarrowimages/arrow-black-20.svg"></div>
+                </a> </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

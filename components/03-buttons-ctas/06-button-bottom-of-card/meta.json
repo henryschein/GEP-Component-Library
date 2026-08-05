@@ -1,0 +1,9 @@
+{
+  "id": "button-bottom-of-card",
+  "category": "Buttons & CTAs",
+  "title": "Regular Button — Pinned to Bottom of Card",
+  "description": "The same primary button, absolutely positioned to the bottom of a position-relative card shell.",
+  "note": null,
+  "tall": false,
+  "extraheight": null
+}

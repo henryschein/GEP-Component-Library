@@ -1,0 +1,428 @@
+<div class="rte-wrapper my-5">
+
+  <style>
+  .hs-gallery-main {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 1px 1px 20px #00000025;
+    background-color: #000;
+  }
+  .hs-gallery-main .carousel-item img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    width: 100%;
+  }
+  .hs-gallery-main-overlay {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 100px;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .hs-gallery-main-overlay.left-overlay {
+    left: 0;
+    background: linear-gradient(90deg, #00000050, transparent);
+  }
+  .hs-gallery-main-overlay.right-overlay {
+    right: 0;
+    background: linear-gradient(270deg, #00000050, transparent);
+  }
+  .hs-gallery-main .carousel-control-prev,
+  .hs-gallery-main .carousel-control-next {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #fff;
+    opacity: 1;
+    z-index: 10;
+    transition: background-color 0.15s ease;
+  }
+  .hs-gallery-main .carousel-control-prev { left: 10px; }
+  .hs-gallery-main .carousel-control-next { right: 10px; }
+  .hs-gallery-main .carousel-control-prev:hover,
+  .hs-gallery-main .carousel-control-next:hover {
+    background-color: rgba(255,255,255,0.15);
+  }
+  .hs-gallery-main .carousel-control-prev-icon,
+  .hs-gallery-main .carousel-control-next-icon {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+  }
+  .hs-gallery-thumb-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 4px 2px 14px;
+    list-style: none;
+   
+  }
+  .hs-gallery-thumb-strip::-webkit-scrollbar {
+    height: 6px;
+  }
+  .hs-gallery-thumb-strip::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 3px;
+  }
+  .hs-gallery-thumb-item {
+    flex: 0 0 auto;
+    width: 80px !important;
+    height: 100%;
+    text-indent: 0;
+    background: none;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+  }
+  .hs-gallery-thumb-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .hs-gallery-thumb-item:hover {
+    opacity: 0.85;
+  }
+  /* Active-thumbnail highlighting, synced via :has() to whichever
+     .carousel-item Bootstrap has already marked .active -- does not
+     rely on the .carousel-indicators class, so it won't conflict with
+     Bootstrap/Sitecore's built-in indicator styling or JS. */
+  .hs-gallery-main:has(.carousel-item:nth-child(1).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(1) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(2).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(2) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(3).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(3) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(4).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(4) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(5).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(5) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(6).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(6) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(7).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(7) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(8).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(8) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(9).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(9) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(10).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(10) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(11).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(11) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(12).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(12) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(13).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(13) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(14).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(14) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(15).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(15) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(16).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(16) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(17).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(17) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(18).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(18) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(19).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(19) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(20).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(20) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(21).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(21) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(22).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(22) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(23).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(23) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(24).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(24) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(25).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(25) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(26).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(26) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(27).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(27) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(28).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(28) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(29).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(29) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+  .hs-gallery-main:has(.carousel-item:nth-child(30).active) ~ .hs-gallery-thumb-strip .hs-gallery-thumb-item:nth-child(30) {
+    opacity: 1;
+    border-color: #0072BC;
+  }
+</style>
+  <div class="d-flex justify-content-center mb-3"><img class="img-fluid" src="https://www.henryschein.com/images/assets/gep/HS_US_EN_Supplier-Logo_henry-schein-cares-logo.svg" alt="Henry Schein Cares Logo" style="max-width: 180px"></div>
+  <h2 class="text-center mb-4">Throughout the Years</h2>
+
+  <div class="container">
+
+    <div id="hsMainCarousel" class="carousel slide hs-gallery-main sitecore-carousel-image" data-interval="false">
+      <div class="hs-gallery-main-overlay left-overlay"></div>
+      <div class="hs-gallery-main-overlay right-overlay"></div>
+      <div class="carousel-inner" style="padding: 0 !important">
+        <div class="carousel-item active">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-1.jpg" class="d-block w-100" alt="Gallery image 1">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-2.jpg" class="d-block w-100" alt="Gallery image 2">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-3.jpg" class="d-block w-100" alt="Gallery image 3">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-4.jpg" class="d-block w-100" alt="Gallery image 4">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-5.jpg" class="d-block w-100" alt="Gallery image 5">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-6.jpg" class="d-block w-100" alt="Gallery image 6">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-7.jpg" class="d-block w-100" alt="Gallery image 7">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-8.jpg" class="d-block w-100" alt="Gallery image 8">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-9.jpg" class="d-block w-100" alt="Gallery image 9">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-10.jpg" class="d-block w-100" alt="Gallery image 10">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-11.jpg" class="d-block w-100" alt="Gallery image 11">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-12.jpg" class="d-block w-100" alt="Gallery image 12">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-13.jpg" class="d-block w-100" alt="Gallery image 13">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-14.jpg" class="d-block w-100" alt="Gallery image 14">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-15.jpg" class="d-block w-100" alt="Gallery image 15">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-16.jpg" class="d-block w-100" alt="Gallery image 16">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-17.jpg" class="d-block w-100" alt="Gallery image 17">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-18.jpg" class="d-block w-100" alt="Gallery image 18">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-19.jpg" class="d-block w-100" alt="Gallery image 19">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-20.jpg" class="d-block w-100" alt="Gallery image 20">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-21.jpg" class="d-block w-100" alt="Gallery image 21">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-22.jpg" class="d-block w-100" alt="Gallery image 22">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-23.jpg" class="d-block w-100" alt="Gallery image 23">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-24.jpg" class="d-block w-100" alt="Gallery image 24">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-25.jpg" class="d-block w-100" alt="Gallery image 25">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-26.jpg" class="d-block w-100" alt="Gallery image 26">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-27.jpg" class="d-block w-100" alt="Gallery image 27">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-28.jpg" class="d-block w-100" alt="Gallery image 28">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-29.jpg" class="d-block w-100" alt="Gallery image 29">
+        </div>
+        <div class="carousel-item">
+          <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-30.jpg" class="d-block w-100" alt="Gallery image 30">
+        </div>
+      </div>
+      <a class="carousel-control-prev" href="#hsMainCarousel" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="sr-only">Previous</span>
+      </a>
+      <a class="carousel-control-next" href="#hsMainCarousel" role="button" data-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="sr-only">Next</span>
+      </a>
+    </div>
+
+    <ol class="hs-gallery-thumb-strip">
+      <li data-target="#hsMainCarousel" data-slide-to="0" class="hs-gallery-thumb-item active">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-1.jpg?im=Resize=(76,51)" alt="Thumbnail 1" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="1" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-2.jpg?im=Resize=(76,51)" alt="Thumbnail 2" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="2" class="hs-gallery-thumb-item">
+
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-3.jpg?im=Resize=(76,51)" alt="Thumbnail 3" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="3" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-4.jpg?im=Resize=(76,51)" alt="Thumbnail 4" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="4" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-5.jpg?im=Resize=(76,51)" alt="Thumbnail 5" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="5" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-6.jpg?im=Resize=(76,51)" alt="Thumbnail 6" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="6" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-7.jpg?im=Resize=(76,51)" alt="Thumbnail 7" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="7" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-8.jpg?im=Resize=(76,51)" alt="Thumbnail 8" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="8" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-9.jpg?im=Resize=(76,51)" alt="Thumbnail 9" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="9" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-10.jpg?im=Resize=(76,51)" alt="Thumbnail 10" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="10" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-11.jpg?im=Resize=(76,51)" alt="Thumbnail 11" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="11" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-12.jpg?im=Resize=(76,51)" alt="Thumbnail 12" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="12" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-13.jpg?im=Resize=(76,51)" alt="Thumbnail 13" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="13" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-14.jpg?im=Resize=(76,51)" alt="Thumbnail 14" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="14" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-15.jpg?im=Resize=(76,51)" alt="Thumbnail 15" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="15" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-16.jpg?im=Resize=(76,51)" alt="Thumbnail 16" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="16" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-17.jpg?im=Resize=(76,51)" alt="Thumbnail 17" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="17" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-18.jpg?im=Resize=(76,51)" alt="Thumbnail 18" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="18" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-19.jpg?im=Resize=(76,51)" alt="Thumbnail 19" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="19" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-20.jpg?im=Resize=(76,51)" alt="Thumbnail 20" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="20" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-21.jpg?im=Resize=(76,51)" alt="Thumbnail 21" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="21" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-22.jpg?im=Resize=(76,51)" alt="Thumbnail 22" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="22" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-23.jpg?im=Resize=(76,51)" alt="Thumbnail 23" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="23" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-24.jpg?im=Resize=(76,51)" alt="Thumbnail 24" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="24" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-25.jpg?im=Resize=(76,51)" alt="Thumbnail 25" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="25" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-26.jpg?im=Resize=(76,51)" alt="Thumbnail 26" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="26" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-27.jpg?im=Resize=(76,51)" alt="Thumbnail 27" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="27" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-28.jpg?im=Resize=(76,51)" alt="Thumbnail 28" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="28" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-29.jpg?im=Resize=(76,51)" alt="Thumbnail 29" loading="lazy">
+      </li>
+      <li data-target="#hsMainCarousel" data-slide-to="29" class="hs-gallery-thumb-item">
+        <img class="img-fluid" src="https://assets.henryschein.com/HS_US_EN_Banner_26KSLandingPage_gallery-30.jpg?im=Resize=(76,51)" alt="Thumbnail 30" loading="lazy">
+      </li>
+    </ol>
+  </div>
+</div>

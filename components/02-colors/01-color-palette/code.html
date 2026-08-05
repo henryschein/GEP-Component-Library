@@ -1,0 +1,639 @@
+<style>
+.gep-palette-ref .color-group { margin-bottom: 1.75rem; }
+.gep-palette-ref .color-group:last-child { margin-bottom: 0; }
+.gep-palette-ref .color-group-title {
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #6B6F70;
+  margin-bottom: .65rem;
+}
+.gep-palette-ref .color-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 820px) {
+  .gep-palette-ref .color-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .gep-palette-ref .color-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.gep-palette-ref .color-option {
+  border: 1px solid #E3E7EB;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+.gep-palette-ref .color-option-swatch { height: 56px; }
+
+.gep-palette-ref .color-option-label {
+  font-size: .84rem;
+  font-weight: 700;
+  color: #1A2027;
+  padding: .55rem .65rem .35rem;
+  border-bottom: 1px solid #EEF1F4;
+}
+.gep-palette-ref .color-option-meta {
+  padding: .45rem .65rem .55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gep-palette-ref .meta-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.gep-palette-ref .meta-label {
+  flex: 0 0 36px;
+  font-size: .6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: #9AA3AD;
+}
+.gep-palette-ref .meta-row code {
+  flex: 1;
+  min-width: 0;
+  font-family: 'SF Mono','JetBrains Mono',Consolas,Menlo,monospace;
+  font-size: .65rem;
+  color: #40474F;
+  background: #F5F7F9;
+  padding: 1px 5px;
+  border-radius: 3px;
+  overflow-wrap: break-word;
+  word-break: break-all;
+}
+</style>
+<div class="gep-palette-ref">
+  <div class="color-group">
+    <div class="color-group-title">Dark Blue</div>
+    <div class="color-grid">
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#002F6E;"></div>
+        <div class="color-option-label">Dark Blue</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#002F6E</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-dark-blue</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-dark-blue</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-dark-blue</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-dark-blue</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#00285E;"></div>
+        <div class="color-option-label">Dark Blue S1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#00285E</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-dark-blue-s1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-dark-blue-s1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-dark-blue-s1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-dark-blue-s1</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#8098B7;"></div>
+        <div class="color-option-label">Dark Blue T4</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#8098B7</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-dark-blue-t4</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-dark-blue-t4</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-dark-blue-t4</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-dark-blue-t4</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#B3C1D4;"></div>
+        <div class="color-option-label">Dark Blue T3</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#B3C1D4</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-dark-blue-t3</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-dark-blue-t3</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-dark-blue-t3</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-dark-blue-t3</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#E6EBF1;"></div>
+        <div class="color-option-label">Dark Blue T2</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#E6EBF1</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-dark-blue-t2</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-dark-blue-t2</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-dark-blue-t2</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-dark-blue-t2</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#F5F7F9;"></div>
+        <div class="color-option-label">Dark Blue T1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#F5F7F9</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-dark-blue-t1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-dark-blue-t1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-dark-blue-t1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-dark-blue-t1</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="color-group">
+    <div class="color-group-title">Blue (Primary)</div>
+    <div class="color-grid">
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#0072BC;"></div>
+        <div class="color-option-label">Blue</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#0072BC</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-blue</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-blue</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-blue</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-blue</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#0061A0;"></div>
+        <div class="color-option-label">Blue S1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#0061A0</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-blue-s1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-blue-s1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-blue-s1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-blue-s1</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#80B9DE;"></div>
+        <div class="color-option-label">Blue T4</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#80B9DE</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-blue-t4</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-blue-t4</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-blue-t4</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-blue-t4</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#B3D5EB;"></div>
+        <div class="color-option-label">Blue T3</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#B3D5EB</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-blue-t3</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-blue-t3</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-blue-t3</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-blue-t3</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#E6F1F9;"></div>
+        <div class="color-option-label">Blue T2</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#E6F1F9</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-blue-t2</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-blue-t2</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-blue-t2</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-blue-t2</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#F5F9FC;"></div>
+        <div class="color-option-label">Blue T1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#F5F9FC</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-blue-t1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-blue-t1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-blue-t1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-blue-t1</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="color-group">
+    <div class="color-group-title">Light Blue</div>
+    <div class="color-grid">
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#3DB5E6;"></div>
+        <div class="color-option-label">Light Blue</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#3DB5E6</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-light-blue</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-light-blue</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-light-blue</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-light-blue</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#349AC4;"></div>
+        <div class="color-option-label">Light Blue S1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#349AC4</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-light-blue-s1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-light-blue-s1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-light-blue-s1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-light-blue-s1</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#9FDBF3;"></div>
+        <div class="color-option-label">Light Blue T4</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#9FDBF3</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-light-blue-t4</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-light-blue-t4</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-light-blue-t4</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-light-blue-t4</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#C5E9F8;"></div>
+        <div class="color-option-label">Light Blue T3</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#C5E9F8</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-light-blue-t3</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-light-blue-t3</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-light-blue-t3</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-light-blue-t3</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#ECF8FD;"></div>
+        <div class="color-option-label">Light Blue T2</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#ECF8FD</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-light-blue-t2</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-light-blue-t2</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-light-blue-t2</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-light-blue-t2</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#F7FCFE;"></div>
+        <div class="color-option-label">Light Blue T1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#F7FCFE</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-light-blue-t1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-light-blue-t1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-light-blue-t1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-light-blue-t1</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="color-group">
+    <div class="color-group-title">Green</div>
+    <div class="color-grid">
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#008996;"></div>
+        <div class="color-option-label">Green</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#008996</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-green</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-green</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-green</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-green</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#007480;"></div>
+        <div class="color-option-label">Green S1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#007480</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-green-s1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-green-s1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-green-s1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-green-s1</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#80C5CB;"></div>
+        <div class="color-option-label">Green T4</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#80C5CB</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-green-t4</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-green-t4</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-green-t4</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-green-t4</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#B3DCE0;"></div>
+        <div class="color-option-label">Green T3</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#B3DCE0</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-green-t3</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-green-t3</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-green-t3</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-green-t3</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#E6F4F5;"></div>
+        <div class="color-option-label">Green T2</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#E6F4F5</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-green-t2</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-green-t2</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-green-t2</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-green-t2</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#F5FAFB;"></div>
+        <div class="color-option-label">Green T1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#F5FAFB</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-green-t1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-green-t1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-green-t1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-green-t1</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="color-group">
+    <div class="color-group-title">Red</div>
+    <div class="color-grid">
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#ED1C24;"></div>
+        <div class="color-option-label">Red</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#ED1C24</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-red</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-red</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-red</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-red</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#C9181F;"></div>
+        <div class="color-option-label">Red S1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#C9181F</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-red-s1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-red-s1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-red-s1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-red-s1</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#F78E92;"></div>
+        <div class="color-option-label">Red T4</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#F78E92</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-red-t4</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-red-t4</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-red-t4</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-red-t4</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#FABBB0;"></div>
+        <div class="color-option-label">Red T3</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#FABBB0</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-red-t3</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-red-t3</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-red-t3</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-red-t3</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#FEE9EA;"></div>
+        <div class="color-option-label">Red T2</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#FEE9EA</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-red-t2</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-red-t2</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-red-t2</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-red-t2</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#FFF6F6;"></div>
+        <div class="color-option-label">Red T1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#FFF6F6</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-red-t1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-red-t1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-red-t1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-red-t1</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="color-group">
+    <div class="color-group-title">Violet</div>
+    <div class="color-grid">
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#831A5B;"></div>
+        <div class="color-option-label">Violet</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#831A5B</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-violet</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-violet</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-violet</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-violet</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#6F164D;"></div>
+        <div class="color-option-label">Violet S1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#6F164D</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-violet-s1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-violet-s1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-violet-s1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-violet-s1</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#C28DAE;"></div>
+        <div class="color-option-label">Violet T4</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#C28DAE</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-violet-t4</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-violet-t4</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-violet-t4</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-violet-t4</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#DABACE;"></div>
+        <div class="color-option-label">Violet T3</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#DABACE</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-violet-t3</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-violet-t3</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-violet-t3</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-violet-t3</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#F3E9EF;"></div>
+        <div class="color-option-label">Violet T2</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#F3E9EF</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-violet-t2</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-violet-t2</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-violet-t2</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-violet-t2</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#FAF6F8;"></div>
+        <div class="color-option-label">Violet T1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#FAF6F8</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-violet-t1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-violet-t1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-violet-t1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-violet-t1</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="color-group">
+    <div class="color-group-title">Orange</div>
+    <div class="color-grid">
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#F28B00;"></div>
+        <div class="color-option-label">Orange</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#F28B00</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-orange</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-orange</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-orange</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-orange</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#CE7600;"></div>
+        <div class="color-option-label">Orange S1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#CE7600</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-orange-s1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-orange-s1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-orange-s1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-orange-s1</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#F9C680;"></div>
+        <div class="color-option-label">Orange T4</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#F9C680</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-orange-t4</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-orange-t4</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-orange-t4</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-orange-t4</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#FBDCB3;"></div>
+        <div class="color-option-label">Orange T3</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#FBDCB3</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-orange-t3</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-orange-t3</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-orange-t3</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-orange-t3</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#FEF4E6;"></div>
+        <div class="color-option-label">Orange T2</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#FEF4E6</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-orange-t2</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-orange-t2</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-orange-t2</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-orange-t2</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#FFFAF5;"></div>
+        <div class="color-option-label">Orange T1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#FFFAF5</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-orange-t1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-orange-t1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-orange-t1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-orange-t1</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="color-group">
+    <div class="color-group-title">Grayscale</div>
+    <div class="color-grid">
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#474F50;"></div>
+        <div class="color-option-label">Dark Gray</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#474F50</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-dark-gray</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-dark-gray</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-dark-gray</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-dark-gray</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#6B6F70;"></div>
+        <div class="color-option-label">Gray</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#6B6F70</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-gray</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-gray</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-gray</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-gray</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#F7F7F6;"></div>
+        <div class="color-option-label">Light Gray 1</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#F7F7F6</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-light-gray-1</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-light-gray-1</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-light-gray-1</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-light-gray-1</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#E6E6E6;"></div>
+        <div class="color-option-label">Light Gray 2</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#E6E6E6</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-light-gray-2</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-light-gray-2</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-light-gray-2</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-light-gray-2</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch" style="background-color:#000000;"></div>
+        <div class="color-option-label">Black</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#000000</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-black</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-black</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-black</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-black</code></div>
+        </div>
+      </div>
+      <div class="color-option">
+        <div class="color-option-swatch swatch-inset" style="background-color:#FFFFFF;"></div>
+        <div class="color-option-label">White</div>
+        <div class="color-option-meta">
+          <div class="meta-row"><span class="meta-label">Hex</span><code>#FFFFFF</code></div>
+          <div class="meta-row"><span class="meta-label">Var</span><code>--hs-white</code></div>
+          <div class="meta-row"><span class="meta-label">Text</span><code>.hs-white</code></div>
+          <div class="meta-row"><span class="meta-label">BG</span><code>.hs-bg-white</code></div>
+          <div class="meta-row"><span class="meta-label">Border</span><code>.hs-border-white</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

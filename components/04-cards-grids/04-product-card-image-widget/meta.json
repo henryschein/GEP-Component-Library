@@ -1,0 +1,9 @@
+{
+  "id": "product-card-image-widget",
+  "category": "Cards & Grids",
+  "title": "Product Card — With Vendor Logo + Offer Pill",
+  "description": "Single product card combining a product image, vendor logo, an offer-pill badge, descriptive copy, and bottom arrow CTA. Grid class is col-6 col-sm-6 col-lg-3 (2-up mobile).",
+  "note": null,
+  "tall": false,
+  "extraheight": null
+}

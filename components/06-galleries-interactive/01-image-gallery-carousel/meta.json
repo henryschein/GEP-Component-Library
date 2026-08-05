@@ -1,0 +1,9 @@
+{
+  "id": "image-gallery-carousel",
+  "category": "Galleries & Interactive",
+  "title": "Custom Image Gallery — Bootstrap Carousel + Thumbnail Strip",
+  "description": "A full-bleed Bootstrap 4 carousel with left/right gradient overlays and round prev/next controls, synced to a scrollable thumbnail strip below via CSS :has() (no extra JS beyond Bootstrap's own carousel.js). 30 slides in this instance; the CSS includes a nth-child(active) rule pre-built through 30 for the thumbnail highlight — extend the pattern if you need more slides.",
+  "note": "Requires Bootstrap 4's carousel JS (bootstrap.bundle / bootstrap.js + jQuery + Popper) to drive slide transitions and thumbnail click-to-slide. The active-thumbnail highlight itself is pure CSS via :has(), which needs a modern browser (Chrome 105+, Safari 15.4+, Firefox 121+).",
+  "tall": true,
+  "extraheight": 560
+}

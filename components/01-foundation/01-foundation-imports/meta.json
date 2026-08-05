@@ -1,0 +1,10 @@
+{
+  "id": "foundation-imports",
+  "category": "Foundation",
+  "title": "Required Stylesheet Imports",
+  "description": "Every Sitecore RTE or component that uses HS-prefixed color classes, mc-arrow-cta, col-registration-bg, offer-pill, etc. needs these two imports loaded first. The color library defines the CSS custom properties (--hs-blue, etc.) and hs- utility classes; the multichannel stylesheet defines the shared component patterns (cards, CTAs, buttons, overlays) used across GEP.",
+  "note": "Place at the very top of the RTE / component before any component markup. GEP frontend stack is jQuery + Bootstrap 4.6.1 + Popper — use Bootstrap 4 syntax (data-toggle, data-target, data-dismiss), not Bootstrap 5's data-bs-*.",
+  "tall": false,
+  "extraheight": null,
+  "view": "code"
+}

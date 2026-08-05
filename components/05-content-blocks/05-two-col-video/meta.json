@@ -1,0 +1,9 @@
+{
+  "id": "two-col-video",
+  "category": "Content Blocks",
+  "title": "Two-Column Responsive Video Embed",
+  "description": "Side-by-side responsive YouTube embeds using the .embed-container 16:9 padding-hack, laid out 2-up on tablet+ and stacked on mobile.",
+  "note": null,
+  "tall": true,
+  "extraheight": null
+}

@@ -1,0 +1,9 @@
+{
+  "id": "arrow-cta",
+  "category": "Buttons & CTAs",
+  "title": "Arrow CTA (mc-arrow-cta)",
+  "description": "The standard text link with a sliding black arrow on hover. Used at the bottom of cards, in PDF links, and as the primary in-content CTA throughout GEP.",
+  "note": "Requires the .cta-section / .mc-arrow-cta rules from the base multichannel CSS (already loaded via the foundation import).",
+  "tall": false,
+  "extraheight": null
+}

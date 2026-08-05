@@ -61,6 +61,37 @@ function initCopyButtons() {
   });
 }
 
+/**
+ * Opens exactly one sidebar accordion group (the rest collapse), updating
+ * both the .collapsed class and the toggle button's aria-expanded state.
+ */
+function setActiveSidebarGroup(sidebarEl, activeGroup) {
+  sidebarEl.querySelectorAll(".sidebar-group").forEach(function (group) {
+    const open = group === activeGroup;
+    group.classList.toggle("collapsed", !open);
+    const toggle = group.querySelector(".sidebar-cat-toggle");
+    if (toggle) toggle.setAttribute("aria-expanded", String(open));
+  });
+}
+
+function initSidebarAccordion() {
+  const sidebarEl = document.getElementById("sidebar");
+  sidebarEl.addEventListener("click", function (e) {
+    const btn = e.target.closest(".sidebar-cat-toggle");
+    if (!btn) return;
+    const group = btn.closest(".sidebar-group");
+    const wasCollapsed = group.classList.contains("collapsed");
+    // Clicking the already-open group just closes it; clicking a closed
+    // group opens it and closes the rest (single-open accordion).
+    if (wasCollapsed) {
+      setActiveSidebarGroup(sidebarEl, group);
+    } else {
+      group.classList.add("collapsed");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
 function initScrollSpy() {
   const sidebarEl = document.getElementById("sidebar");
   const backBtn = document.getElementById("backToTop");
@@ -81,7 +112,16 @@ function initScrollSpy() {
       }
     });
     Object.values(links).forEach(function (a) { a.classList.remove("active"); });
-    if (best && links[best.id]) links[best.id].classList.add("active");
+    if (best && links[best.id]) {
+      const activeLink = links[best.id];
+      activeLink.classList.add("active");
+      // Keep the accordion in sync with scroll position so the active
+      // link is never hidden inside a collapsed group.
+      const group = activeLink.closest(".sidebar-group");
+      if (group && group.classList.contains("collapsed")) {
+        setActiveSidebarGroup(sidebarEl, group);
+      }
+    }
 
     backBtn.classList.toggle("show", window.scrollY > 500);
   }

@@ -1,0 +1,130 @@
+
+
+/* GEP Color Palette */
+@import url('https://www.henryschein.com/us-en/images/gep-icon-library/styles/hs-color-library.css');	
+
+
+/* Bootstrap for this tool*/
+@import url('https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.1/css/bootstrap.min.css');	
+
+
+@import url('https://www.henryschein.com/images/assets/gep/hs-bootstrap.css');
+
+app-content-hero div:first-of-type{margin-left: 0px !important; margin-right: 0px !important;}
+
+	
+/* Content Hero */
+
+/*.content-medium {background-repeat: no-repeat !important;background-image: url(https://www.henryschein.com/images/assets/gep/HS_US_EN_Banner_26MSMultichannel7490_Hero-BG-1.svg) !important;background-size: cover !important}*/
+/*.landing-page .minicard {background: #fff !important}
+@media screen and (max-width: 767px) {.landing-page .order-2 {background: #fff !important}}*/
+.status-of-event {display: none !important}	
+.medium-image-parent {min-height: unset !important}
+.maincontent {padding-bottom: 0rem !important}
+.maincontent{overflow:hidden;}
+.maincontent .order-1{flex:0 0 100%!important;max-width:100%!important;}
+.maincontent .order-2{display:none!important;}	
+.content-button-parent.ng-star-inserted{display:none;}	
+@media screen and (max-width: 992px) {.maincontent.px-40 {padding-top: 2rem !important; padding-bottom: 2rem !important}}
+
+
+/* Content Hero Event Subhead */
+.hero-subheading {font-size: 18px !important;font-weight: 400 !important;line-height: 29px !important; letter-spacing: .72px !important;}
+
+
+/* RTE Adjustments */
+
+/* Adding container width */ /*section.rte-parent-padding[id="c1d39291-1db8-40a5-96d8-5f70a99a3b23"] .container-fluid.col-md-10.p-0.rich-text-editor {max-width: inherit; margin: inherit; flex: inherit;} */ 
+/* Removing container width */ section.rte-parent-padding[id="c1d39291-1db8-40a5-96d8-5f70a99a3b23"] .container-fluid.col-md-10.p-0.rich-text-editor {max-width: unset;margin: 0;flex: unset;} 
+/* For links in RTEs */ .global-rte-container a{font-size: inherit !important; line-height: inherit !important} 
+
+
+/* Offer and Widget/Card Styles */
+
+.col-registration-bg {background-color: var(--registration-background-color);}
+.offer-pill{padding:4px 8px;background:var(--text-color);border-radius:50px;color:#fff !important;height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap !important;text-align:center !important;margin-bottom:4px;font-family:var(--secondary-font-bold);font-size:12px !important;font-weight:700 !important;line-height:14px !important;letter-spacing:.04em !important;float:left;margin-right:4px;margin-top:2px}
+.content-button-parent.ng-star-inserted{display: none}
+.rounded-6px {border-radius: 6px !important}
+.content-img.d-flex.w-100.h-100.justify-content-end img.img-fluid, .content-img.d-flex.w-100.h-100 img{width: auto!important;margin: 0 auto !important; height: auto!important}
+.gb.with-image-container{min-height: unset !important;border-radius: 6px;overflow: hidden;}
+.rte-heading {margin-bottom: 1rem !important}
+	
+/* Ordering Table Overlay Styles - Full Width BG */
+app-ordering-table:nth-of-type(odd) .order-overlay{background:#F5F9FC !important} /*Every other styles*/
+.overlay-global{gap:2rem !important} 
+section.order-overlay{padding-top:2rem !important;padding-bottom:1rem !important}
+.carousel-inner {border-radius: 6px; overflow: hidden; box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075) !important;background: #fff; padding: 1rem !important}
+.popup.modal-dialog{justify-content: center}
+
+/* Ordering Table Overlay - Centered, Rounded Card w/ BG */
+
+/*.overlay-global{gap:2rem !important; background: #FAF6F8!important; border-radius: 6px!important;  padding: 2rem !important;justify-content: space-around!important; 
+} 
+section.order-overlay{padding-top:2rem !important;padding-bottom:1rem !important}*/
+	
+		
+
+/* Arrow CTA */
+
+.cta-section a {display: flex;align-items: center;position: relative;gap: 8px;color: inherit;text-decoration: none;}
+.cta-section a:hover {flex-direction: row-reverse}
+.cta-section:hover .cta-text {transform: translate3d(32px, 0, 0); color: rgb(54, 54, 54)!important}
+.cta-section:hover a div.img-container {left: 0;position: absolute;animation: animate 1s ease-in-out alternate;}
+.mc-arrow-cta{transition: transform .6s ease; line-height: 26px !important; padding: 0 32px; margin: 0 -32px;}
+.min-vh-100 .rte-parent-padding:first-of-type {margin: 0!important}
+@keyframes fade-in {0% { opacity: 0; }50% { opacity: 1; }}
+
+
+/* Regular CTA */
+
+.regular-button{position:relative;display:inline-block;color:#fff;padding:8px 16px !important; min-width: 172px !important; border-radius:6px;font-weight:600;text-decoration:none;overflow:hidden;isolation:isolate; text-align: center !important}
+.regular-button::before{content:"" !important;position:absolute;opacity:.5;top:0;left:50%;width:0;height:100%;transform:translateX(-50%);transition:width 0.35s ease-out;z-index:-1}
+.regular-button:hover::before{width:100%;opacity:1}
+	
+
+	
+/* Wireblock */
+
+.full-background{position:relative !important;overflow:hidden !important;z-index:1 !important}
+.full-background::before{content:"" !important;position:absolute !important;top:-25% !important;width:150% !important;right:-7% !important;height:150% !important;background-color:#F28B00;opacity:0.6;transform:rotate(0deg);transform-origin:center center;mask-image:url('https://assets.henryschein.com/HS_US_EN_Wireblock_non-scaling-stroke-2_Business-Concepts_Customer-Experience.svg') !important;-webkit-mask-image:url('https://assets.henryschein.com/HS_US_EN_Wireblock_non-scaling-stroke-2_Business-Concepts_Customer-Experience.svg') !important;mask-repeat:no-repeat !important;-webkit-mask-repeat:no-repeat !important;mask-position:center right !important;-webkit-mask-position:center right !important;mask-size:contain !important;-webkit-mask-size:contain !important;z-index:-1 !important;pointer-events:none !important}
+.full-background > .maincontent{position:relative;z-index:2}
+
+
+/* Inline Featured FAQ - Storefront Cards - Fixing Height Issue and Image Crop */
+
+.grid-carousel.parent_container.desktop_view > .col-lg-3 {display: flex !important;flex-direction: column;float: none !important; height: auto!important;}
+.inline-faq-section.GB_FAQ_sec.inline-faq-section-gb.ng-star-inserted {min-height: unset;max-height: unset;}
+
+
+
+/* ---------------Less Used Stuff------------------- */
+	
+/*Marketo Form Fix	*/
+.Marketo-container img.marketo-img {width: 37%}
+.Marketo-container {align-items: end; justify-content: space-around}
+@media only screen and (max-width: 600px) {  
+.Marketo-container img.marketo-img {padding: inherit!important; width: 100%}
+}
+	
+	
+
+/* Image Gallery Overrides */
+
+section[id="b9942662-77d8-4d77-b3b0-32a08b6450a2"] .RTE-carousal-sec{max-width: unset !important}
+section[id="b9942662-77d8-4d77-b3b0-32a08b6450a2"] .RTE-text-section{display: none !important}	
+section[id="b9942662-77d8-4d77-b3b0-32a08b6450a2"] .img-container{flex: 0 0 100% !important; max-width: 100% !important}		
+section[id="b9942662-77d8-4d77-b3b0-32a08b6450a2"] .full-img {height: auto}
+
+
+/* Hero Carousel Overrides -- medium variant */	
+
+section[id="b4c2b0ee-ff07-454c-842c-5011ec24542e"] .order-1 {display: none !important}
+section[id="b4c2b0ee-ff07-454c-842c-5011ec24542e"] .order-2 {flex: 0 0 100% !important;max-width: 100%!important;}
+section[id="b4c2b0ee-ff07-454c-842c-5011ec24542e"] .mediumVariant-parent{min-height: unset !important}
+section[id="b4c2b0ee-ff07-454c-842c-5011ec24542e"] .mediumVariant-parent img{max-width: unset !important}
+
+/* Responsive Video Embeds */	
+
+.embed-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; } .embed-container iframe, .embed-container object, .embed-container embed { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+

@@ -1,0 +1,9 @@
+{
+  "id": "regular-button-mega",
+  "category": "Buttons & CTAs",
+  "title": "Regular Button — Long / Mega",
+  "description": "Full-width solid button used as a page/section-level primary CTA. Color is controlled by the mybutton-{HEX} class (see color key below).",
+  "note": "Color key — swap the mybutton-{HEX} class + background-color style together: mybutton-0072BC/cta-2 (blue, white text), mybutton-3DB5E6/cta-1 (light blue, dark text), mybutton-ED1C24/cta-1 (red, white text), mybutton-017C88/cta-1 (green, white text), mybutton-002F6E/cta-1 (dark blue, white text), mybutton-831A5B/cta-1 (violet, white text), mybutton-F28B00/cta-1 (orange, dark text), mybutton-F4F4F4/cta-1 (light gray, dark text).",
+  "tall": false,
+  "extraheight": null
+}

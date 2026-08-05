@@ -1,0 +1,9 @@
+{
+  "id": "value-prop-standard",
+  "category": "Content Blocks",
+  "title": "Value Prop Row — Standard (Icon + Heading + Copy)",
+  "description": "3-up value proposition row: pictograph icon beside a heading, with supporting copy centered underneath. Relies on the shared arrow-CTA styles being loaded even though no CTA is used here.",
+  "note": null,
+  "tall": true,
+  "extraheight": null
+}

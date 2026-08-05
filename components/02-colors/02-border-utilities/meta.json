@@ -1,0 +1,9 @@
+{
+  "id": "border-utilities",
+  "category": "Colors",
+  "title": "Border Utility Classes",
+  "description": "1px border utilities with color-mix()-based opacity for tints/shades, and an 8-digit hex fallback for browsers without color-mix() support.",
+  "note": "Base colors (no suffix) render at full opacity with no fallback needed. Shade (-s1) and tint (-t1–t4) variants render at 50% opacity.",
+  "tall": false,
+  "extraheight": null
+}

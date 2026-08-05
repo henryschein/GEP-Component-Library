@@ -1,0 +1,9 @@
+{
+  "id": "product-card-grid-bordered",
+  "category": "Cards & Grids",
+  "title": "Product Card Grid — Bordered PLP Style (Showing 4 of 18)",
+  "description": "A denser grid variant used on PLP-style \"Shop Other Deals\" sections: hairline borders between cells (border-top/border-left on the row, border-right/border-bottom on each cell) instead of card shadows, plus an offer-pill badge. Showing 4 of 18 cards — the col block repeats identically for additional products.",
+  "note": null,
+  "tall": true,
+  "extraheight": null
+}

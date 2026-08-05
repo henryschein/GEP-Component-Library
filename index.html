@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEP / Sitecore Component Library</title>
+
+<!-- Bootstrap 4.6.1 (matches GEP production stack) — used to render the app shell itself -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.1/css/bootstrap.min.css">
+
+<!-- App shell styles (topbar, sidebar, component cards, tabs, code panes) -->
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">Henry Schein <span>GEP</span> Component Library</div>
+  <div class="sub">Sitecore &amp; GEP RTE templates — live preview + copyable source</div>
+  <input type="search" id="searchBox" placeholder="Search components (e.g. &quot;card&quot;, &quot;cta&quot;, &quot;gallery&quot;)…">
+</div>
+
+<div class="app">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main class="main">
+    <div class="page-intro">
+      <h1>GEP / Sitecore Component Library</h1>
+      <p>Reference patterns pulled from production GEP &amp; OneWeb templates. Every example loads the two foundation stylesheets below, so previews render exactly as they would in a live Sitecore RTE.</p>
+      <p><code>hs-color-library.css</code> + <code>hs-bootstrap.css</code> &middot; Bootstrap 4.6.1 + jQuery + Popper &middot; use <code>data-toggle</code> / <code>data-target</code> syntax, not Bootstrap 5's <code>data-bs-*</code>.</p>
+    </div>
+    <div id="componentList"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <h3>No components match your search</h3>
+      <p>Try a different keyword, or clear the search box.</p>
+    </div>
+  </main>
+</div>
+
+<a href="#top" class="back-to-top" id="backToTop">&#8593;</a>
+
+<!-- Bootstrap 4 JS stack, used by carousel / dropdown / collapse demos inside preview iframes -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.1/umd/popper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.1/js/bootstrap.min.js"></script>
+
+<!-- App scripts — order matters, each builds on the previous (plain globals, no bundler/module step) -->
+<script src="js/data.js"></script>
+<script src="js/preview.js"></script>
+<script src="js/render.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

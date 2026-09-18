@@ -4,6 +4,7 @@
   "title": "Circular Category Icons with HS Glyph Badge",
   "description": "Row of circular category tiles: a tinted circle background, a color-burned pictograph icon, and a small white HS “badge” glyph overlapping the bottom-right of the circle. Grid is col-4 col-sm-3 col-md-3 col-lg-2 col-xl (up to 6 across on desktop).",
   "note": null,
+  "cssUsed": "/* No shared GEP base-library CSS is required here — this component only relies on Bootstrap grid utilities and inline styles for the tinted circle / badge, so nothing further needs to be loaded beyond the base library already used elsewhere on the page. */",
   "tall": true,
   "extraheight": null
 }

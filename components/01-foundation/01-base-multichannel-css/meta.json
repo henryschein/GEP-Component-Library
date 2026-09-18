@@ -3,6 +3,7 @@
   "category": "Foundation",
   "title": "Base Multichannel CSS Reference",
   "description": "Shared base styles for all page components, including global resets and utility classes. Safe to copy into a page, with unused utilities removable as needed. Most components listed in this library depend on these base styles, so they should be included in any page that uses the components",
+  "note": "This has been consolidated into a single hosted stylesheet. In production, you no longer need to copy the rules below — just load: @import url(\"https://cd.henryschein.com/-/media/feature/henryschein/custom/css/hs-master\"); For campaigns using the Content Hero override treatment, also load the optional hs-content-hero.css on top of it. The code below remains here as a reference / fallback and to drive this tool's live previews.",
   "tall": true,
   "extraheight": null,
   "view": "code"

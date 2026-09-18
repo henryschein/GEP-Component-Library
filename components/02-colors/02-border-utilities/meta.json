@@ -4,6 +4,7 @@
   "title": "Border Utility Classes",
   "description": "1px border utilities with color-mix()-based opacity for tints/shades, and an 8-digit hex fallback for browsers without color-mix() support.",
   "note": "Base colors (no suffix) render at full opacity with no fallback needed. Shade (-s1) and tint (-t1–t4) variants render at 50% opacity.",
+  "cssUsed": ".rounded-6px {border-radius: 6px !important}\n\n/* hs-utilities.css — border color utilities */\n.hs-border-blue { border: 1px solid var(--hs-blue) !important; }\n.hs-border-blue-t3 { border: 1px solid color-mix(in srgb, var(--hs-blue-t3) 50%, transparent) !important; }\n.hs-border-red { border: 1px solid var(--hs-red) !important; }\n.hs-border-green-s1 { border: 1px solid color-mix(in srgb, var(--hs-green-s1) 50%, transparent) !important; }\n.hs-border-violet-t2 { border: 1px solid color-mix(in srgb, var(--hs-violet-t2) 50%, transparent) !important; }\n.hs-border-orange { border: 1px solid var(--hs-orange) !important; }",
   "tall": false,
   "extraheight": null
 }

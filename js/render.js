@@ -89,11 +89,18 @@ function renderComponentList(byCategory) {
       const showCode = c.view !== "preview";
       const showTabs = showPreview && showCode;
 
+      // "CSS used" is a third tab, only offered alongside a real Preview/Code
+      // pair — it documents which base-library CSS that markup depends on.
+      const showCssUsed = showTabs && !!c.cssUsed;
+
       let tabsHtml = "";
       if (showTabs) {
         tabsHtml =
           "<button class='tab-btn active' data-pane='preview-" + c.id + "'>Preview</button>" +
           "<button class='tab-btn' data-pane='code-" + c.id + "'>Code</button>";
+        if (showCssUsed) {
+          tabsHtml += "<button class='tab-btn' data-pane='cssused-" + c.id + "'>Custom CSS used</button>";
+        }
       }
 
       let panesHtml = "";
@@ -109,14 +116,20 @@ function renderComponentList(byCategory) {
           "  <div class='code-pane'><pre><code class='language-" + c.lang + "'>" + escapeHtml(c.code) + "</code></pre></div>" +
           "</div>";
       }
+      if (showCssUsed) {
+        panesHtml +=
+          "<div class='pane' id='cssused-" + c.id + "'>" +
+          "  <div class='code-pane'><pre><code class='language-css'>" + escapeHtml(c.cssUsed) + "</code></pre></div>" +
+          "</div>";
+      }
 
       // Preview-only components have no code to copy, so the whole tab/copy
       // bar is dropped rather than leaving a dangling "Copy code" button.
       const tabsBarHtml = showCode
         ? "  <div class='component-tabs'>" +
-          tabsHtml +
-          "    <button class='copy-btn' data-copy='" + c.id + "'>Copy code</button>" +
-          "  </div>"
+        tabsHtml +
+        "    <button class='copy-btn' data-copy='" + c.id + "'>Copy code</button>" +
+        "  </div>"
         : "";
 
       html +=

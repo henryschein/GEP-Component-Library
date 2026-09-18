@@ -4,6 +4,7 @@
   "title": "Value Prop Row — Bigger / Centered (Takeover Variant)",
   "description": "Larger, stacked variant of the value prop row (icon above heading, both centered) using the takeover-text-primary/secondary classes for bigger type on hero/takeover pages.",
   "note": null,
+  "cssUsed": "/* hs-icons.css */\n.hs-pictograph, .hs-icon { display: inline-block; fill: currentColor; stroke: currentColor; vertical-align: middle; transition: color 0.2s ease; }\n.hs-pictograph-md { width: 128px; height: 128px; }\n\n/* hs-utilities.css */\n.hs-blue { color: var(--hs-blue) !important; }",
   "tall": true,
   "extraheight": null
 }

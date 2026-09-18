@@ -4,6 +4,7 @@
   "title": "Regular Button — Standard Size",
   "description": "Inline-width version of the primary button for use inside RTE copy blocks rather than as a full-width mega button.",
   "note": null,
+  "cssUsed": ".regular-button{position:relative;display:inline-block;color:#fff;padding:8px 16px !important; min-width: 172px !important; border-radius:6px;font-weight:600;text-decoration:none;overflow:hidden;isolation:isolate; text-align: center !important}\n.regular-button::before{content:\"\" !important;position:absolute;opacity:.5;top:0;left:50%;width:0;height:100%;transform:translateX(-50%);transition:width 0.35s ease-out;z-index:-1}\n.regular-button:hover::before{width:100%;opacity:1}\n\n/* hs-buttons.css — color mapping for the mybutton-{HEX} class */\n.mybutton-0072BC, .mybutton-hs-blue { background: var(--hs-blue) !important; }\n.mybutton-0072BC::before, .mybutton-hs-blue::before { background: var(--hs-blue-hover) !important; }",
   "tall": false,
   "extraheight": null
 }

@@ -4,6 +4,7 @@
   "title": "Value Prop Row — Self-Contained (No External Color Classes)",
   "description": "Same layout as the standard value prop, but with its own scoped <style> block so it renders correctly even on a page that hasn't loaded the GEP color library — useful for one-off emails or externally hosted pages.",
   "note": null,
+  "cssUsed": "/* Nothing further to load — that's the point of this variant. Its own scoped <style> block (shown in the Code tab) already defines .hs-pictograph-sm and .hs-blue locally, so it renders correctly even without the GEP color library or icon CSS loaded on the page. */",
   "tall": true,
   "extraheight": null
 }

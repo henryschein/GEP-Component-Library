@@ -4,6 +4,7 @@
   "title": "Value Prop Row — Standard (Icon + Heading + Copy)",
   "description": "3-up value proposition row: pictograph icon beside a heading, with supporting copy centered underneath. Relies on the shared arrow-CTA styles being loaded even though no CTA is used here.",
   "note": null,
+  "cssUsed": "/* hs-icons.css */\n.hs-pictograph, .hs-icon { display: inline-block; fill: currentColor; stroke: currentColor; vertical-align: middle; transition: color 0.2s ease; }\n.hs-pictograph-sm { width: 64px; height: 64px; }\n\n/* hs-utilities.css */\n.hs-blue { color: var(--hs-blue) !important; }",
   "tall": true,
   "extraheight": null
 }

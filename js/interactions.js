@@ -27,6 +27,13 @@ function initCopyButtons() {
     const comp = COMPONENTS.find(function (c) { return c.id === id; });
     if (!comp) return;
 
+    // Copy whichever tab is currently active: the "CSS used" tab copies
+    // comp.cssUsed instead of the component's HTML/CSS source.
+    const section = btn.closest(".component");
+    const activePane = section && section.querySelector(".pane.active");
+    const isCssUsed = !!activePane && activePane.id.indexOf("cssused-") === 0;
+    const textToCopy = isCssUsed ? comp.cssUsed : comp.code;
+
     const finish = function (ok) {
       const original = "Copy code";
       btn.textContent = ok ? "Copied!" : "Copy failed";
@@ -38,14 +45,14 @@ function initCopyButtons() {
     };
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(comp.code).then(
+      navigator.clipboard.writeText(textToCopy).then(
         function () { finish(true); },
         function () { finish(false); }
       );
     } else {
       try {
         const ta = document.createElement("textarea");
-        ta.value = comp.code;
+        ta.value = textToCopy;
         ta.style.position = "fixed";
         ta.style.opacity = "0";
         document.body.appendChild(ta);

@@ -4,6 +4,7 @@
   "title": "PDF / Brochure Link CTA",
   "description": "Arrow CTA variant with a PDF icon, used for brochure/spec-sheet downloads.",
   "note": null,
+  "cssUsed": ".cta-section a {display: flex;align-items: center;position: relative;gap: 8px;color: inherit;text-decoration: none;}\n.cta-section a:hover {flex-direction: row-reverse}\n.cta-section:hover .cta-text {transform: translate3d(32px, 0, 0); color: rgb(54, 54, 54)!important}\n.cta-section:hover a div.img-container {left: 0;position: absolute;animation: animate 1s ease-in-out alternate;}\n.mc-arrow-cta{transition: transform .6s ease; line-height: 26px !important; padding: 0 32px; margin: 0 -32px;}\n@keyframes fade-in {0% { opacity: 0; }50% { opacity: 1; }}",
   "tall": false,
   "extraheight": null
 }

@@ -4,6 +4,7 @@
   "title": "Product Card Grid — Basic (4-up)",
   "description": "The core recurring GEP product-category card: image, vendor logo (optional), heading, bottom-pinned arrow CTA. Grid is col-12 col-sm-6 col-lg-3 (4-up on desktop, 2-up tablet, 1-up mobile). Showing 4 of 12 cards from the source file — the col block repeats identically for additional products.",
   "note": "Optional: add the commented-out alternating-background CSS at the top of the source (targets :nth-child(5n+1) / (5n+2)) if you want a striped background pattern across a longer grid.",
+  "cssUsed": ".col-registration-bg {background-color: var(--registration-background-color);}\n.rounded-6px {border-radius: 6px !important}\n\n/* Arrow CTA */\n.cta-section a {display: flex;align-items: center;position: relative;gap: 8px;color: inherit;text-decoration: none;}\n.cta-section a:hover {flex-direction: row-reverse}\n.cta-section:hover .cta-text {transform: translate3d(32px, 0, 0); color: rgb(54, 54, 54)!important}\n.cta-section:hover a div.img-container {left: 0;position: absolute;animation: animate 1s ease-in-out alternate;}\n.mc-arrow-cta{transition: transform .6s ease; line-height: 26px !important; padding: 0 32px; margin: 0 -32px;}",
   "tall": true,
   "extraheight": null
 }

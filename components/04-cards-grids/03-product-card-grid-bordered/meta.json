@@ -4,6 +4,7 @@
   "title": "Product Card Grid — Bordered PLP Style (Showing 4 of 18)",
   "description": "A denser grid variant used on PLP-style \"Shop Other Deals\" sections: hairline borders between cells (border-top/border-left on the row, border-right/border-bottom on each cell) instead of card shadows, plus an offer-pill badge. Showing 4 of 18 cards — the col block repeats identically for additional products.",
   "note": null,
+  "cssUsed": ".offer-pill{padding:4px 8px;background:var(--text-color);border-radius:50px;color:#fff !important;height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap !important;text-align:center !important;margin-bottom:4px;font-family:var(--secondary-font-bold);font-size:12px !important;font-weight:700 !important;line-height:14px !important;letter-spacing:.04em !important;float:left;margin-right:4px;margin-top:2px}\n\n/* Arrow CTA */\n.cta-section a {display: flex;align-items: center;position: relative;gap: 8px;color: inherit;text-decoration: none;}\n.cta-section a:hover {flex-direction: row-reverse}\n.cta-section:hover .cta-text {transform: translate3d(32px, 0, 0); color: rgb(54, 54, 54)!important}\n.cta-section:hover a div.img-container {left: 0;position: absolute;animation: animate 1s ease-in-out alternate;}\n.mc-arrow-cta{transition: transform .6s ease; line-height: 26px !important; padding: 0 32px; margin: 0 -32px;}",
   "tall": true,
   "extraheight": null
 }

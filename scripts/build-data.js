@@ -12,7 +12,9 @@
  *                 optional lang (highlight.js language for the Code tab,
  *                 defaults to "html" — set "css" for raw-CSS-only entries),
  *                 optional view — "both" (default), "preview", or "code",
- *                 controlling which of the two tabs render for this component
+ *                 controlling which of the two tabs render for this component,
+ *                 optional cssUsed — raw CSS text shown in a third "CSS used"
+ *                 tab (only rendered when both Preview and Code tabs render)
  *   - code.html   the raw, copyable HTML/CSS source (skip this file if
  *                 meta.json sets embedFile/embedWrap instead — see below)
  *
@@ -84,6 +86,7 @@ function loadComponents() {
         description: meta.description,
         code: resolveCode(dir, meta),
         note: meta.note ?? null,
+        cssUsed: meta.cssUsed ?? null,
         tall: !!meta.tall,
         extraheight: meta.extraheight ?? null,
         lang: meta.lang ?? "html",

@@ -4,6 +4,7 @@
   "title": "Two-Column Responsive Video Embed",
   "description": "Side-by-side responsive YouTube embeds using the .embed-container 16:9 padding-hack, laid out 2-up on tablet+ and stacked on mobile.",
   "note": null,
+  "cssUsed": "/* hs-responsive-video.css */\n.embed-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; }\n.embed-container iframe, .embed-container object, .embed-container embed { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }",
   "tall": true,
   "extraheight": null
 }

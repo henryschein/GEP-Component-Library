@@ -1,0 +1,10 @@
+{
+  "id": "scrollspy",
+  "category": "Interactive — Bootstrap JS",
+  "title": "Scrollspy (list-group Nav)",
+  "description": "Bootstrap's scroll-aware navigation: the active list-group item updates automatically as the scrollable region on the right is scrolled, via data-spy=\"scroll\" alone.",
+  "note": "This demo scrolls an inner region (data-target + a fixed-height, overflow-y: auto container) rather than the whole page, so it can be previewed in isolation — on a real page you'd typically spy on window scroll instead.",
+  "cssUsed": "/* No shared GEP base-library CSS required — this is pure Bootstrap 4 (.list-group, data-spy=\"scroll\"). */",
+  "tall": false,
+  "extraheight": 360
+}

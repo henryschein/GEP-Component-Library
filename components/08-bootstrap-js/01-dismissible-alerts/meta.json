@@ -1,0 +1,10 @@
+{
+  "id": "dismissible-alerts",
+  "category": "Interactive — Bootstrap JS",
+  "title": "Dismissible Alerts",
+  "description": "Bootstrap alerts that close themselves via the data-dismiss data API — no custom JS required, just Bootstrap's bundled JS + jQuery + Popper already on the page.",
+  "note": null,
+  "cssUsed": "/* No shared GEP base-library CSS required — this is pure Bootstrap 4 (.alert, .close, .fade). */",
+  "tall": false,
+  "extraheight": null
+}

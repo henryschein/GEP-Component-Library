@@ -1,0 +1,10 @@
+{
+  "id": "button-toggle-states",
+  "category": "Interactive — Bootstrap JS",
+  "title": "Button Toggle States (Radio / Checkbox Groups)",
+  "description": "Single toggle buttons plus radio- and checkbox-style button groups, all driven by Bootstrap's data-toggle=\"button\"/\"buttons\" API.",
+  "note": "Toggle groups rely on Bootstrap's own .btn / .btn-outline-* styling applied to the <label> itself — the GEP regular-button class isn't built for this label-based toggle pattern, so these stay standard Bootstrap buttons.",
+  "cssUsed": "/* No shared GEP base-library CSS required — this is pure Bootstrap 4 (.btn, .btn-group, .btn-group-toggle). */",
+  "tall": false,
+  "extraheight": null
+}

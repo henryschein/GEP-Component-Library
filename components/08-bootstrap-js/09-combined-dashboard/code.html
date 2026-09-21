@@ -1,0 +1,131 @@
+<div class="card">
+  <div class="card-header">
+    <div class="row align-items-center">
+      <div class="col">
+        <strong>Product dashboard</strong>
+      </div>
+      <div class="col-auto">
+        <div class="dropdown">
+          <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-toggle="dropdown">
+            Actions
+          </button>
+          <div class="dropdown-menu dropdown-menu-right">
+            <a class="dropdown-item" href="#">Edit</a>
+            <a class="dropdown-item" href="#">Duplicate</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item text-danger" href="#">Delete</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <ul class="nav nav-tabs">
+      <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#dashboardOverview">Overview</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#dashboardDetails">Details</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#dashboardSettings">Settings</a></li>
+    </ul>
+
+    <div class="tab-content pt-4">
+
+      <!-- OVERVIEW -->
+      <div class="tab-pane fade show active" id="dashboardOverview">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="card bg-primary text-white mb-3">
+              <div class="card-body">
+                <h5>Metric A</h5>
+                <h2>72%</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card bg-success text-white mb-3">
+              <div class="card-body">
+                <h5>Metric B</h5>
+                <h2>94%</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card bg-warning mb-3">
+              <div class="card-body">
+                <h5>Metric C</h5>
+                <h2>63%</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="regular-button mybutton-0072BC cta-2 border-0" style="background-color: rgb(0, 114, 188); min-width: unset;" data-toggle="collapse" data-target="#dashboardMore">
+          <span>Show more</span>
+        </button>
+
+        <div class="collapse mt-3" id="dashboardMore">
+          <div class="card card-body">
+            Additional dashboard information.
+          </div>
+        </div>
+      </div>
+
+      <!-- DETAILS -->
+      <div class="tab-pane fade" id="dashboardDetails">
+        <div class="alert alert-info">
+          Dashboard details go here.
+        </div>
+
+        <button class="regular-button mybutton-0072BC cta-2 border-0" style="background-color: rgb(0, 114, 188); min-width: unset;" data-toggle="modal" data-target="#dashboardModal">
+          <span>View details</span>
+        </button>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="tab-pane fade" id="dashboardSettings">
+        <div class="form-group">
+          <label>Setting</label>
+          <select class="form-control">
+            <option>Default</option>
+            <option>Option 2</option>
+            <option>Option 3</option>
+          </select>
+        </div>
+
+        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+          <label class="btn btn-outline-primary active">
+            <input type="radio" name="dashboardSetting" checked> On
+          </label>
+          <label class="btn btn-outline-primary">
+            <input type="radio" name="dashboardSetting"> Off
+          </label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- COMPLEX MODAL -->
+<div class="modal fade" id="dashboardModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Dashboard details</h5>
+        <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+      </div>
+      <div class="modal-body">
+        <p>Modal + tab + collapse + dropdown + button state can all coexist.</p>
+
+        <button class="regular-button secondary-button mat-stroked-button" style="min-width: unset;" data-toggle="collapse" data-target="#dashboardModalExtra">
+          <span>More information</span>
+        </button>
+
+        <div class="collapse mt-3" id="dashboardModalExtra">
+          <div class="card card-body">
+            More information inside the modal.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

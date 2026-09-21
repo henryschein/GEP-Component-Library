@@ -14,6 +14,7 @@ const CATEGORY_ORDER = [
   "Cards & Grids",
   "Content Blocks",
   "Galleries & Interactive",
+  "Interactive — Bootstrap JS",
   "Utilities"
 ];
 

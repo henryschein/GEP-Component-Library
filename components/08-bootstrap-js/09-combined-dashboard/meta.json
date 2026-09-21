@@ -1,0 +1,10 @@
+{
+  "id": "combined-dashboard",
+  "category": "Interactive — Bootstrap JS",
+  "title": "Combined Interface — Card + Tabs + Dropdown + Modal + Collapse + Toggle",
+  "description": "This demonstrates how you can compose Bootstrap behaviors without writing your own JavaScript: a card containing a header dropdown, tabbed content with stat tiles, a collapse reveal, a modal launch, a form select, and a toggle button group all coexisting.",
+  "note": "The primary CTA buttons (Show more / View details) use the GEP Regular Button; the small “Actions” menu and the On/Off toggle group are left as plain Bootstrap since there's no GEP equivalent for a compact card-header menu or a label-based toggle group.",
+  "cssUsed": "/* hs-buttons.css */\n.regular-button{position:relative;display:inline-block;color:#fff;padding:8px 16px !important; min-width: 172px !important; border-radius:6px;font-weight:600;text-decoration:none;overflow:hidden;isolation:isolate; text-align: center !important}\n.regular-button::before{content:\"\" !important;position:absolute;opacity:.5;top:0;left:50%;width:0;height:100%;transform:translateX(-50%);transition:width 0.35s ease-out;z-index:-1}\n.regular-button:hover::before{width:100%;opacity:1}\n.mybutton-0072BC, .mybutton-hs-blue { background: var(--hs-blue) !important; }\n.mybutton-0072BC::before, .mybutton-hs-blue::before { background: var(--hs-blue-hover) !important; }\n\n/* The outline (secondary) trigger relies on the .mat-stroked-button preview shim for its border/background. */",
+  "tall": true,
+  "extraheight": 620
+}

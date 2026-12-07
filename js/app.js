@@ -11,12 +11,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
   renderSidebar(byCategory);
   renderComponentList(byCategory);
-  populateIframes();
-  highlightCode();
+  renderStats(byCategory);
+
+  initHeaderOffset();
+  initBrandLogo();
+  initLazy();          // previews + code highlighting load as they near view
 
   initTabs();
+  initWidthSwitch();
   initCopyButtons();
-  initSidebarAccordion();
-  initScrollSpy();
+  initPermalinks();
+  initSidebarGroups();
+  initDrawer();
   initSearch();
+  initShortcuts();
+  initScrollSpy();
+  initBackToTop();
+  initDeepLinks();
 });

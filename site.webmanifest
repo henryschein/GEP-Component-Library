@@ -1,7 +1,7 @@
 {
   "name": "GEP / Sitecore Component Library",
   "short_name": "GEP Components",
-  "description": "Browsable, searchable reference of Henry Schein GEP & OneWeb Sitecore templates with live previews and copy-ready code.",
+  "description": "Browsable, searchable reference of Henry Schein GEP Sitecore templates with live previews and copy-ready code.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

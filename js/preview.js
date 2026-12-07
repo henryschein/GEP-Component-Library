@@ -2,7 +2,8 @@
  * preview.js
  * ------------------------------------------------------------------
  * Builds the srcdoc for every component's live-preview iframe. Each
- * iframe is a fully sandboxed mini-document with its own copy of:
+ * iframe is an isolated mini-document (none of the app shell's CSS or
+ * JS reaches it) with its own copy of:
  *
  *   1. Bootstrap 4.6.1 (matches the GEP production frontend stack)
  *   2. The Azo Sans brand @font-face declarations
@@ -89,12 +90,53 @@ function buildIframeDoc(code) {
 }
 
 /**
- * Populate every component's iframe with its preview document.
- * Called once after the component list has been rendered into the DOM.
+ * Lazy preview loading
+ * ------------------------------------------------------------------
+ * Every preview document pulls Bootstrap CSS/JS, jQuery, Popper, the
+ * foundation @imports and two webfonts, then parses and runs all of it.
+ * Doing that for 30+ iframes at page load was the app's main cost, and
+ * `loading="lazy"` doesn't help: assigning `srcdoc` starts the work
+ * regardless. So `srcdoc` is assigned only when a preview gets within
+ * PREVIEW_ROOT_MARGIN of the viewport (or its tab is opened), once per
+ * iframe. Without IntersectionObserver, every preview loads up front, as
+ * before.
  */
-function populateIframes() {
-  COMPONENTS.forEach(function (c) {
-    const frame = document.getElementById("frame-" + c.id);
-    if (frame) frame.srcdoc = buildIframeDoc(c.code);
-  });
+const PREVIEW_ROOT_MARGIN = "600px 0px";
+
+function loadPreview(frame) {
+  if (!frame || frame.getAttribute("data-loaded") === "yes") return;
+  const id = frame.getAttribute("data-preview");
+  const comp = COMPONENTS.find(function (c) { return c.id === id; });
+  if (!comp) return;
+  frame.setAttribute("data-loaded", "yes");
+  frame.addEventListener("load", function () {
+    frame.closest(".preview-stage").classList.add("is-loaded");
+  }, { once: true });
+  frame.srcdoc = buildIframeDoc(comp.code);
+}
+
+/**
+ * Watches every preview iframe and every initially visible code block,
+ * and calls onNear(el) the first time each comes near the viewport.
+ * Returns a function to observe further elements later (e.g. a pane that
+ * was hidden when the observer was set up).
+ */
+function initLazyPanes(onNear) {
+  const targets = document.querySelectorAll("iframe[data-preview], .pane-code:not([hidden]) code");
+
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach(onNear);
+    return function (el) { onNear(el); };
+  }
+
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+      onNear(entry.target);
+    });
+  }, { rootMargin: PREVIEW_ROOT_MARGIN });
+
+  targets.forEach(function (el) { io.observe(el); });
+  return function (el) { io.observe(el); };
 }

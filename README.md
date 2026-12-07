@@ -1,9 +1,43 @@
 # GEP / Sitecore Component Library
 
-A browsable, searchable reference of Henry Schein GEP &amp; OneWeb Sitecore
-templates — each with a live, sandboxed preview and a one-click "Copy code"
-button. Built as a plain static app (HTML/CSS/JS, no build step) using
-Bootstrap 4.6.1 to match the real GEP frontend stack.
+A browsable, searchable reference of Henry Schein GEP Sitecore
+templates — each with a live, isolated preview and a one-click "Copy code"
+button. Built as a plain static app (HTML/CSS/JS, no build step). Previews
+use Bootstrap 4.6.1 to match the real GEP frontend stack; the app shell
+itself has no framework dependency.
+
+**Live site:** https://henryschein.github.io/GEP-Component-Library/
+
+### What works offline
+
+Browsing, search, the Code tabs and copying all work with no network
+(including from `file://`). **Previews** need a connection: each one loads
+Bootstrap 4.6.1, jQuery, Popper, the Azo Sans webfonts and the Henry Schein
+stylesheets from their CDNs. The app shell's Azo Sans also comes from
+`assets.henryschein.com`, falling back to system fonts offline.
+
+### Using it
+
+- **Search:** press `/` or `Ctrl`/`Cmd` + `K` from anywhere. Every word must
+  match somewhere in a component's title, description, category, id or
+  note (case-insensitive). `Esc` clears it.
+- **Preview / Code / Custom CSS used:** tabs on each card (arrow keys move
+  between them). The **Full / 768 / 375** switch sets the preview iframe's
+  real width, so the component's own media queries respond.
+- **Copy code** copies the original source of whichever tab is showing
+  (the CSS-used tab copies that CSS). The link icon copies a permalink
+  (`…/#component-id`); existing `#id` links keep working.
+- Under 960px wide the sidebar becomes a drawer (menu button, top left).
+
+### Henry Schein logo
+
+There's no approved Henry Schein logo file in this repo, so the header
+shows the library's own mark and name. To add the logo, place the approved
+file at **`assets/brand/henry-schein-logo.svg`** — the header picks it up
+automatically (30px tall, with a divider before the product name). Until
+that file exists nothing is shown, so there's never a broken image. To use
+a different file name or format, change `data-logo-src` on `#brandLogo` in
+`index.html`.
 
 ## Running it
 
@@ -30,7 +64,13 @@ npx serve .
 
 ```
 gep-component-library/
-├── index.html              App shell markup — topbar, sidebar, main content well
+├── index.html              App shell markup — header, sidebar/drawer, main content well
+├── site.webmanifest        App name, colours and icons for home-screen installs
+├── sitemap.xml             Single-URL sitemap for search engines
+├── assets/
+│   ├── favicon/            Favicons, Apple touch icon, Android icons (from icon.ai)
+│   ├── og-image.png        1200×630 social share image
+│   └── brand/              (optional) henry-schein-logo.svg — see "Henry Schein logo"
 ├── css/
 │   └── styles.css          Styles for the APP ITSELF (not for any copyable component)
 ├── components/             SOURCE OF TRUTH for every component — edit here
@@ -49,9 +89,10 @@ gep-component-library/
 └── js/
     ├── highlight.js        Vendored highlight.js (common-languages bundle)
     ├── data.js             AUTO-GENERATED — do not hand-edit, see below
-    ├── preview.js          Builds each component's sandboxed preview <iframe>
+    ├── preview.js          Builds each component's preview <iframe> document; lazy loading
     ├── render.js           Renders the sidebar nav + component list from data.js
-    ├── interactions.js     Tab switching, copy-to-clipboard, scrollspy, search
+    ├── interactions.js     Tabs, width switch, copy, permalinks, search, scrollspy,
+    │                       drawer, keyboard shortcuts, deep links
     └── app.js               Entry point — wires it all together on DOMContentLoaded
 ```
 
@@ -69,18 +110,29 @@ after touching a component's source files.
 
 `js/highlight.js` is a vendored copy of the highlight.js "common
 languages" bundle (xml/html + css among others), loaded in `index.html`
-before the app scripts. After `render.js` builds each component's Code
-tab, `highlightCode()` (in `render.js`, called from `app.js`) runs
-`hljs.highlightElement()` over every `.code-pane code` block. The theme
+before the app scripts. Highlighting is deferred: `highlightBlock()` (in
+`render.js`) runs `hljs.highlightElement()` on a block the first time its
+tab is opened or, for code-only components, when it scrolls near the
+viewport — never twice. Copy always uses the original text from
+`data.js`, not the highlighted DOM. The theme
 colors live in `css/styles.css` under the `.hljs*` rules, tuned to match
 the existing dark code-pane background rather than using a stock
 highlight.js theme file.
 
 ## How previews work
 
-Every component's preview renders inside its own sandboxed `<iframe>`
-(via `srcdoc`), built by `buildIframeDoc()` in `preview.js`. Each iframe
-independently loads:
+Every component's preview renders inside its own `<iframe>` (via
+`srcdoc`), built by `buildIframeDoc()` in `preview.js`, so none of the app
+shell's CSS or JS reaches it. The iframes have no `sandbox` attribute:
+they need same-origin access to load `shared/hs-icons-master.svg` for
+`<use>` icons, and the component code is our own reviewed source.
+
+Previews load lazily: `srcdoc` is only assigned when a preview comes within
+600px of the viewport (an `IntersectionObserver` in `preview.js`), or when
+its Preview tab is opened. `loading="lazy"` alone doesn't help here —
+assigning `srcdoc` starts the work immediately. Each iframe keeps its fixed
+height from `tall`/`extraheight`, so nothing shifts as previews load. Each
+iframe independently loads:
 
 1. Bootstrap 4.6.1 CSS/JS + jQuery + Popper (CDN) — matches the real GEP
    frontend stack (Bootstrap **4**, not 5 — `data-toggle`/`data-target`,
@@ -144,7 +196,8 @@ component. To add one:
 
 If you're introducing a brand-new category, add it to `CATEGORY_ORDER` in
 `js/render.js` — that array controls both sidebar grouping and the order
-categories render in on the page.
+categories render in on the page. (A category missing from the array still
+shows, sorted last, rather than disappearing.)
 
 To edit an existing component, edit its `meta.json`/`code.html` under
 `components/` and re-run `npm run build`. Never hand-edit `js/data.js` —

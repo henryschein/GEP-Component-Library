@@ -1,0 +1,15 @@
+{
+  "name": "GEP / Sitecore Component Library",
+  "short_name": "GEP Components",
+  "description": "Browsable, searchable reference of Henry Schein GEP & OneWeb Sitecore templates with live previews and copy-ready code.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F8FA",
+  "theme_color": "#002F6E",
+  "icons": [
+    { "src": "assets/favicon/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/favicon/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/favicon/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
